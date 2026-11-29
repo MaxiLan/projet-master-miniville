@@ -91,7 +91,7 @@ class Joueur:
         for monument in self.monuments:
             if monument.nom == "Tour radio" and monument.est_construit:
                 if input("(Tour radio) Voulez-vous relancer vos dés ? [y/n] ") == "y":
-                    de = self.lancer()
+                    de, double = self.lancer()
                     break
 
         # active les effets des cartes du joueur
@@ -157,8 +157,7 @@ class Joueur:
                         break
                 cpt += 1
             if cpt == len(reserve.cartes):
-                print("Ce bâtiment n'existe pas")
-
+                print("Ce bâtiment n'existe pas") # traverse toutes les cartes de la reserve sans trouver
         return double  # renvoie un booléen pour savoir si le joueur rejoue
 
     def dessine(self):
