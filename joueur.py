@@ -120,9 +120,7 @@ class Joueur(Entite):
                         break
                 cpt += 1
             if cpt == len(reserve.cartes):
-                print(
-                    "Ce bâtiment n'existe pas"
-                )  # traverse toutes les cartes de la reserve sans trouver
+                print("Ce bâtiment n'existe pas") # traverse toutes les cartes de la reserve sans trouver
         return double  # renvoie un booléen pour savoir si le joueur rejoue
 
     def dessine(self):

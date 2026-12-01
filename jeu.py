@@ -32,6 +32,10 @@ class Jeu:
         self.joueur_courant = 0  # id du joueur dont c'est le tour
         self.est_fini = False
 
+        '''Initialisation de la partie :
+            - ajout des joueurs à la partie 
+            - distribution des cartes de départ
+            - joueur qui débute la partie '''
         if nb_joueurs<=1 :
             raise ValueError("Il n'y a pas assez de joueurs pour lancer la partie.")
         elif nb_joueurs>=5 :
@@ -98,6 +102,7 @@ class Jeu:
 
         input("> Continuer [entrée] <")
 
+        # fin de la partie si un joueur possède tous les monuments
         self.est_fini = all([monument.est_construit for monument in joueur.monuments])
         if self.est_fini:
             print(f"Le joueur {self.joueur_courant+1} a gagné !")
