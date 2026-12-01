@@ -2,49 +2,12 @@ import copy
 import random
 import time
 
+from entite import Entite
 
-class Joueur:
+
+class Joueur(Entite):
     def __init__(self, id: int):
-        self._id = id
-        self.monuments = []
-        self.cartes = []
-        self.argent = 0
-
-    @property
-    def id(self):
-        return self._id
-
-    def recevoir(self, somme: int):
-        self.argent += somme
-
-    def payer(self, entite, somme: int):
-        """Le joueur paye la banque ou un joueur
-        -entite: désigne la banque ou un autre joueur
-        -somme: somme à payer
-        """
-        q = min(somme, self.argent)
-        self.argent -= q
-        entite.recevoir(q)
-        return q  # on renvoie le vrai montant payé
-
-    def ajouter_carte(self, carte):
-        self.cartes.append(carte)
-
-    def etat(self):
-        print("Voici votre état")
-        print(f"<Argent> : {self.argent}$")
-
-        s = ""
-        for monument in self.monuments:
-            construit = "" if monument.est_construit else "pas "
-            s += f"- {monument.nom} {monument.prix}$ ({construit}construit); \n"
-
-        print(f"<Monuments> : \n{s}")
-
-        s = ""
-        for carte in self.cartes:
-            s += f"- {carte.nom}; \n"
-        print(f"<Cartes> : \n{s}")
+        super().__init__(id)
 
     def lancer(self):
         de = 0
@@ -157,7 +120,9 @@ class Joueur:
                         break
                 cpt += 1
             if cpt == len(reserve.cartes):
-                print("Ce bâtiment n'existe pas") # traverse toutes les cartes de la reserve sans trouver
+                print(
+                    "Ce bâtiment n'existe pas"
+                )  # traverse toutes les cartes de la reserve sans trouver
         return double  # renvoie un booléen pour savoir si le joueur rejoue
 
     def dessine(self):
