@@ -31,6 +31,11 @@ class Joueur:
         self.cartes.append(carte)
 
     def etat(self):
+        '''Affichage de 
+            - l'argent 
+            - des monuments construits 
+            - des cartes que possède le joueur
+        '''
         print("Voici votre état")
         print(f"<Argent> : {self.argent}$")
 
@@ -51,6 +56,7 @@ class Joueur:
         nb_des = 1
         double = False
 
+        # joueur ayant la gare peut jouer avec deux dés
         for monument in self.monuments:
             if monument.nom == "Gare" and monument.est_construit:
                 nb_des = 2
