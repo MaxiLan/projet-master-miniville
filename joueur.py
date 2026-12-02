@@ -2,9 +2,12 @@ import copy
 import random
 import time
 
+from entite import Entite
 
-class Joueur:
+
+class Joueur(Entite):
     def __init__(self, id: int):
+<<<<<<< HEAD
         self._id = id
         self.monuments = []
         self.cartes = []
@@ -67,6 +70,9 @@ class Joueur:
         for carte in self.cartes:
             s += f"{carte.nom}; "
         print(f"<Cartes> : {s}")
+=======
+        super().__init__(id)
+>>>>>>> a7b446715851c82d229e4e084ca316825200ccf6
 
     def lancer(self):
         de = 0
