@@ -118,13 +118,13 @@ class Joueur(Entite):
 
         # active les effets des cartes du joueur
         for carte in self.cartes:
-            if de in carte.numeros:
+            if de in carte.numeros and carte.couleur!="Rouge":
                 carte.effet(self, self, joueurs_restants, banque, reserve)
 
         # regarder chez les autres joueurs si l'effet est activable
         for j in joueurs_restants:
             for carte in j.cartes:
-                if de in carte.numeros and carte.activable:
+                if de in carte.numeros and (carte.couleur=="Bleu" or carte.couleur=="Rouge"):
                     carte.effet(self, j, joueurs_restants, banque, reserve)
 
         # choix des monuments/cartes
