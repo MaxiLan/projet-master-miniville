@@ -1,7 +1,7 @@
 from cartes.tomate import Tomate
 
 
-class Marche_de_legumes(Tomate):
+class Marche_de_fruits_et_legumes(Tomate):
     def __init__(self):
         super().__init__(
             "Marché de fruits et légumes",

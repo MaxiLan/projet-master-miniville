@@ -11,7 +11,7 @@ from cartes.sous_types.ferme import Ferme
 from cartes.sous_types.foret import Foret
 from cartes.sous_types.fromagerie import Fromagerie
 from cartes.sous_types.gare import Gare
-from cartes.sous_types.marche_de_legumes import Marche_de_legumes
+from cartes.sous_types.marche_de_fruits_et_legumes import Marche_de_fruits_et_legumes
 from cartes.sous_types.mine import Mine
 from cartes.sous_types.parc_d_attractions import Parc_d_attractions
 from cartes.sous_types.restaurant import Restaurant
@@ -64,7 +64,7 @@ class Jeu:
                 Tour_radio(),
                 Verger(),
                 Fromagerie(),
-                Marche_de_legumes(),
+                Marche_de_fruits_et_legumes(),
                 Chaine_de_television(),
                 Fabrique_de_meubles(),
                 Foret(),
