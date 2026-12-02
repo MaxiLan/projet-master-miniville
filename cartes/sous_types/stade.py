@@ -1,12 +1,15 @@
-from cartes.sous_types.spécial import Special
+from cartes.sous_types.special import Special
 
 
 class Stade(Special):
     def __init__(self):
-        super().__init__("Stade", 6, [6])
+        super().__init__("Stade", 6, [6], "img/stade.png")
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
         res = 0
         for joueur in liste_joueurs:
-            res+=joueur.payer(joueur_p, 2)
-        print(f"[Joueur {joueur_p.id+1}] (Stade) Les autres joueurs vous donnent {res}")
+            res += joueur.payer(joueur_p, 2)
+        print(f"({self.nom}) Les autres joueurs vous donnent au total {res}$")
+
+    def dessine(self, screen, x: int, y: int):
+        screen.blit(self.img, (x, y))
