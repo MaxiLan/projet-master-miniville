@@ -9,7 +9,7 @@ class Banque:
 
     def payer(self, beneficiaire : Entite, somme: int):
         """La banque paye le beneficiaire 
-        -beneficiaire: désigne la banque ou un autre joueur
+        -beneficiaire: désigne un joueur
         -somme: somme à payer
         """
         q = min(somme, self.argent)
