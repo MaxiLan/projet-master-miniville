@@ -1,13 +1,16 @@
 from abc import ABC, abstractmethod
 
+import pygame
+
 
 class Carte(ABC):
-    def __init__(self, nom: str, type: str, prix: int, numeros: list):
+    def __init__(self, nom: str, type: str, prix: int, numeros: list, img: str):
         self._nom = nom
         self._type = type
         self._prix = prix
         self._numeros = numeros
         self._activable = False
+        self.img = pygame.image.load(img)
 
     @property
     def nom(self):
@@ -38,4 +41,8 @@ class Carte(ABC):
         -banque: Banque de la partie
         -reserve: Réserve de la partie
         """
+        pass
+
+    @abstractmethod
+    def dessine(self, screen, x: int, y: int):
         pass

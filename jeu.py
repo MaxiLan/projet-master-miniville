@@ -32,15 +32,15 @@ class Jeu:
         self.joueur_courant = 0  # id du joueur dont c'est le tour
         self.est_fini = False
 
-        '''Initialisation de la partie :
+        """Initialisation de la partie :
             - ajout des joueurs à la partie 
             - distribution des cartes de départ
-            - joueur qui débute la partie '''
-        if nb_joueurs<=1 :
+            - joueur qui débute la partie """
+        if nb_joueurs <= 1:
             raise ValueError("Il n'y a pas assez de joueurs pour lancer la partie.")
-        elif nb_joueurs>=5 :
+        elif nb_joueurs >= 5:
             raise ValueError("Il y a trop de joueurs pour lancer la partie.")
-        
+
         for i in range(nb_joueurs):
             joueur = Joueur(i)
 
@@ -73,17 +73,25 @@ class Jeu:
             ]
             self.joueurs.append(joueur)
 
-        S=[]
-        k=int(input("Qui est le joueur qui a visité un parc d'attractions le plus récemment ?"))
-        S.append(self.joueurs[k-1:]) #décalage d'indice car joueur 0 ici = joueur 1 réellement
-        S.append(self.joueurs[0:k-1])
-        self.joueurs=S[0]+S[1]
-        
+        """
+        S = []
+        k = int(
+            input(
+                "Qui est le joueur qui a visité un parc d'attractions le plus récemment ?"
+            )
+        )
+        S.append(
+            self.joueurs[k - 1 :]
+        )  # décalage d'indice car joueur 0 ici = joueur 1 réellement
+        S.append(self.joueurs[0 : k - 1])
+        self.joueurs = S[0] + S[1]
+        """
 
-    def jouer(self):
+    def jouer(self, screen):
         """Réalise un tour de jeu (chacun des joueurs de la partie joue)"""
         joueur = self.joueurs[self.joueur_courant]
-        #liste des joueurs sans le joueur actif
+        joueur.dessine(screen)
+        # liste des joueurs sans le joueur actif
         joueurs_restants = [j for j in self.joueurs if j.id != self.joueur_courant]
 
         print(f"----------Le joueur {self.joueur_courant+1} joue son tour----------")

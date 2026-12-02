@@ -3,9 +3,12 @@ from cartes.vache import Vache
 
 class Ferme(Vache):
     def __init__(self):
-        super().__init__("Ferme", 1, [2])
+        super().__init__("Ferme", 1, [2], "img/ferme.png")
         self._activable = True
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
         res = banque.payer(joueur_p, 1)
         print(f"[Joueur {joueur_p.id+1}] ({self.nom}) La banque vous donne {res}$")
+
+    def dessine(self, screen, x: int, y: int):
+        screen.blit(self.img, (x, y))

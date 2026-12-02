@@ -1,14 +1,19 @@
+import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((1920, 1080))
+clock = pygame.time.Clock()
+
 from jeu import Jeu
 
 print("Une nouvelle partie commence...")
-nb_joueurs = int(input("Nombre de joueurs (entre 2 et 4): "))
+nb_joueurs = 4  # int(input("Nombre de joueurs (entre 2 et 4): "))
 
 jeu = Jeu(nb_joueurs)
-# i = 1 # nombre limité de tours pour l'instant
 
-while not jeu.est_fini:  # and i <= 8:
-    jeu.jouer()
-    # i += 1
+while not jeu.est_fini:
+    jeu.jouer(screen)
+    clock.tick(60)
 
 
 ### Tests

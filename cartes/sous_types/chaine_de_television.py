@@ -3,7 +3,7 @@ from cartes.sous_types.special import Special
 
 class Chaine_de_television(Special):
     def __init__(self):
-        super().__init__("Chaine de télévision", 7, [6])
+        super().__init__("Chaine de télévision", 7, [6], "img/chaine_de_television.png")
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
         choix = liste_joueurs[0].id
@@ -27,3 +27,6 @@ class Chaine_de_television(Special):
 
         res = choix_joueur.payer(joueur_p, 5)
         print(f"Le joueur {choix+1} vous donne {res}$")
+
+    def dessine(self, screen, x: int, y: int):
+        screen.blit(self.img, (x, y))

@@ -2,6 +2,8 @@ import copy
 import random
 import time
 
+import pygame
+
 from entite import Entite
 
 
@@ -120,8 +122,24 @@ class Joueur(Entite):
                         break
                 cpt += 1
             if cpt == len(reserve.cartes):
-                print("Ce bâtiment n'existe pas") # traverse toutes les cartes de la reserve sans trouver
+                print(
+                    "Ce bâtiment n'existe pas"
+                )  # traverse toutes les cartes de la reserve sans trouver
         return double  # renvoie un booléen pour savoir si le joueur rejoue
 
-    def dessine(self):
-        pass
+    def dessine(self, screen):
+        print("dessine....")
+        screen.fill("white")
+
+        # largeur/hauteur des cartes
+        W = 130
+        L = 200
+
+        delta = 10
+        nb_cartes_lignes = screen.get_width() // (W + delta)
+        for i in range(len(self.cartes)):
+            x = (i % nb_cartes_lignes) * (W + delta)
+            y = (i // nb_cartes_lignes) * (L + delta)
+            self.cartes[i].dessine(screen, x, y)
+
+        pygame.display.flip()

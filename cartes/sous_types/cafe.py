@@ -3,7 +3,7 @@ from cartes.tasse import Tasse
 
 class Cafe(Tasse):
     def __init__(self):
-        super().__init__("Café", 2, [3])
+        super().__init__("Café", 2, [3], "img/cafe.png")
         self._activable = True
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
@@ -17,3 +17,6 @@ class Cafe(Tasse):
                     res = joueur_t.payer(joueur_p, 1)
                     print(f"({self.nom}) Vous donnez {res}$ au joueur {joueur_p.id+1}")
                     break
+
+    def dessine(self, screen, x: int, y: int):
+        screen.blit(self.img, (x, y))

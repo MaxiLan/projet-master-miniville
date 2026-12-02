@@ -3,7 +3,7 @@ from cartes.brioche import Brioche
 
 class Superette(Brioche):
     def __init__(self):
-        super().__init__("Supérette", 2, [4])
+        super().__init__("Supérette", 2, [4], "img/superette.png")
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
         for monument in joueur_p.monuments:
@@ -18,3 +18,6 @@ class Superette(Brioche):
                     f"[Joueur {joueur_p.id+1}] (Supérette) La banque vous donne {res}"
                 )
             break
+
+    def dessine(self, screen, x: int, y: int):
+        screen.blit(self.img, (x, y))

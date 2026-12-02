@@ -49,5 +49,5 @@ class Entite(ABC):
         pass
 
     @abstractmethod
-    def tour(self):
+    def tour(self, banque, reserve, joueurs_restants):
         pass

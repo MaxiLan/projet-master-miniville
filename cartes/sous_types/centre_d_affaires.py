@@ -3,7 +3,7 @@ from cartes.sous_types.special import Special
 
 class Centre_d_affaires(Special):
     def __init__(self):
-        super().__init__("Centre d'affaires", 8, [6])
+        super().__init__("Centre d'affaires", 8, [6], "img/centre_d_affaires.png")
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
         choix = input(
@@ -50,3 +50,6 @@ class Centre_d_affaires(Special):
 
             if cpt == len(choix_joueur.cartes):
                 print("Cette carte n'existe pas")
+
+    def dessine(self, screen, x: int, y: int):
+        screen.blit(self.img, (x, y))
