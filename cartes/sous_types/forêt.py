@@ -7,4 +7,5 @@ class Foret(Roue):
         self._activable = True
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
-        banque.payer(joueur_p, 1)
+        res = banque.payer(joueur_p, 1)
+        print(f"(Foret) La banque donne {res} à {joueur_p}")

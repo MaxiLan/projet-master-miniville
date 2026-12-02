@@ -1,8 +1,6 @@
-from abc import ABC
-
 from cartes.carte import Carte
 
 
-class Vache(Carte, ABC):
+class Vache(Carte):
     def __init__(self, nom: str, prix: int, numeros: list):
-        super().__init__(nom, "Vache", prix, numeros)
+        super().__init__(nom, "Vache", prix, numeros,"Bleu")

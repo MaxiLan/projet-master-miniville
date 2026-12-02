@@ -6,6 +6,7 @@ class Fabrique_de_meubles(Usine):
         super().__init__("Fabrique de meubles", 3, [8])
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
-        for carte in joueur_p.liste_cartes:
+        for carte in joueur_p.cartes:
             if carte.type == "Roue":
-                banque.payer(joueur_p, 3)
+                res=banque.payer(joueur_p, 3)
+                print(f"(Fabrique de meubles) La banque donne {res} à {joueur_p}")

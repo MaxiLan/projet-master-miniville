@@ -2,12 +2,13 @@ from abc import ABC, abstractmethod
 
 
 class Carte(ABC):
-    def __init__(self, nom: str, type: str, prix: int, numeros: list):
+    def __init__(self, nom: str, type: str, prix: int, numeros: list,couleur:str):
         self._nom = nom
         self._type = type
         self._prix = prix
         self._numeros = numeros
         self._activable = False
+        self._couleur=couleur
 
     @property
     def nom(self):
@@ -28,6 +29,10 @@ class Carte(ABC):
     @property
     def activable(self):
         return self._activable
+    
+    @property
+    def couleur(self):
+        return self._couleur
 
     @abstractmethod
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):

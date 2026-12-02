@@ -8,4 +8,4 @@ class Ferme(Vache):
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
         res = banque.payer(joueur_p, 1)
-        print(f"[Joueur {joueur_p.id+1}] ({self.nom}) La banque vous donne {res}$")
+        print(f"(Ferme) La banque donne {res} à {joueur_p}")
