@@ -53,8 +53,11 @@ class RobotRandom(Entite):
         # la tour radio permet de relancer les dés
         for monument in self.monuments:
             if monument.nom == "Tour radio" and monument.est_construit:
-                if input("(Tour radio) Voulez-vous relancer vos dés ? [y/n] ") == "y":
+                p=np.random.randint(0,1)
+                if p==0:
                     de = self.lancer()
+                    break
+                else :
                     break
 
         # active les effets des cartes du joueur
@@ -71,55 +74,43 @@ class RobotRandom(Entite):
         print(f"\nVous avez maintenant {self.argent}$ \n")
 
         # choix des monuments/cartes
-        continuer = True
 
-        while (
-            continuer
-            and input("Voulez-vous construire un de vos monuments ? [y/n] ") == "y"
-        ):
-            nom = input("Entrez le choix du monument (nom du monument) : ")
-            cpt = 0
-            for monument in self.monuments:
-                if nom == monument.nom:
-                    if self.argent >= monument.prix:
-                        monument.est_construit = True
-                        self.payer(banque, monument.prix)
-                        print(f"Vous avez construit le monument : {nom}")
-                        print(f"\nVous avez maintenant {self.argent}$ \n")
-                        continuer = False
-                        break
-                    else:
-                        print("Vous n'avez pas assez d'argent")
-                        break
-                cpt += 1
-            if cpt == 4:
-                print("Ce monument n'existe pas")
+        permis_construire=False
+        k=np.random.randint(0,1)
+        if k==0:
+            permis_construire=True
+            m=[]
+            for i in (len(self.monuments)):
+                if self.argent >= i.prix:
+                    if i.est_construit == False:
+                        m.append[i]
+            if (len(m))!=0:
+                p=np.random.randint(0,len(m))
+                monument=m[p]
+                self.payer(banque, monument.prix)
+                print(f"Vous avez construit le monument : {nom}")
+                print(f"\nVous avez maintenant {self.argent}$ \n")
 
-        if continuer:
+        if not permis_construire:
             reserve.etat()
-        while continuer and input("Voulez-vous acheter un bâtiment ? [y/n] ") == "y":
-            nom = input("Entrez le choix du bâtiment (nom de la carte) : ")
-            cpt = 0
-            for carte in reserve.cartes:
-                if nom == carte[0].nom:
-                    if self.argent >= carte[0].prix:
-                        if carte[1] > 0:
-                            self.payer(banque, carte[0].prix)
-                            carte[1] -= 1
-                            # on ajoute une copie de la carte au joueur
-                            self.ajouter_carte(copy.deepcopy(carte[0]))
-                            print(f"Vous avez acheté le bâtiment : {nom}")
-                            print(f"\nVous avez maintenant {self.argent}$ \n")
-                            continuer = False
-                            break
-                        else:
-                            print("Cette carte est épuisée")
-                            break
-                    else:
-                        print("Vous n'avez pas assez d'argent")
-                        break
-                cpt += 1
-            if cpt == len(reserve.cartes):
-                print("Ce bâtiment n'existe pas")
 
-        return double  # renvoie un booléen pour savoir si le joueur rejoue
+        if not permis_construire:
+            k=np.random.randint(0,1)
+            if k==0:
+                permis_construire=True
+                m=[]
+                m1=[]
+                for carte in reserve.cartes:
+                    if carte[1]>0:
+                        m.append(carte[0])
+                for i in (len(m)):
+                    if self.argent >= m[i].prix:
+                        m1.append[i]
+                if (len(m1))!=0:
+                    p=np.random.randint(0,len(m1)-1)
+                    bat=m1[p]
+                    self.payer(banque, bat.prix)
+                    print(f"Vous avez construit le batiment : {bat}")
+                    print(f"\nVous avez maintenant {self.argent}$ \n")
+
+        return double # renvoie un booléen pour savoir si le joueur rejoue 
