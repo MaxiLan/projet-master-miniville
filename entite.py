@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from banque import Banque
 
 
 class Entite(ABC):
@@ -15,14 +16,14 @@ class Entite(ABC):
     def recevoir(self, somme: int):
         self.argent += somme
 
-    def payer(self, entite, somme: int):
-        """Le joueur paye la banque ou un joueur
+    def payer(self, beneficiaire : Entite | Banque, somme: int):
+        """Le joueur paye la banque ou une entite
         -entite: désigne la banque ou un autre joueur
         -somme: somme à payer
         """
         q = min(somme, self.argent)
         self.argent -= q
-        entite.recevoir(q)
+        beneficiaire.recevoir(q)
         return q  # on renvoie le vrai montant payé
 
     def ajouter_carte(self, carte):

@@ -1,3 +1,5 @@
+from entite import Entite 
+
 class Banque:
     def __init__(self):
         self.argent = 171
@@ -5,12 +7,12 @@ class Banque:
     def recevoir(self, somme: int):
         self.argent += somme
 
-    def payer(self, entite, somme: int):
-        """Le joueur paye la banque ou un joueur
-        -entite: désigne la banque ou un autre joueur
+    def payer(self, beneficiaire : Entite, somme: int):
+        """La banque paye le beneficiaire 
+        -beneficiaire: désigne la banque ou un autre joueur
         -somme: somme à payer
         """
         q = min(somme, self.argent)
         self.argent -= q
-        entite.recevoir(q)
+        beneficiaire.recevoir(q)
         return q  # on renvoie le vrai montant payé
