@@ -3,10 +3,12 @@ from cartes.usine import Usine
 
 class Fromagerie(Usine):
     def __init__(self):
-        super().__init__("Fromagerie", 5, [7])
+        super().__init__("Fromagerie", 5, [7], "img/fromagerie.png")
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
-        for carte in joueur_p.cartes:
+        for carte in joueur_p.liste_cartes:
             if carte.type == "Vache":
-                res=banque.payer(joueur_p, 3)
-                print(f"(Fromagerie) La banque donne {res} à {joueur_p}")
+                banque.payer(joueur_p, 3)
+
+    def dessine(self, screen, x: int, y: int):
+        screen.blit(self.img, (x, y))
