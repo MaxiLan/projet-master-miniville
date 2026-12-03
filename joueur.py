@@ -132,14 +132,14 @@ class Joueur(Entite):
         screen.fill("white")
 
         # largeur/hauteur des cartes
-        W = 130
-        L = 200
+        w = 130
+        l = 200
 
         delta = 10
-        nb_cartes_lignes = screen.get_width() // (W + delta)
+        nb_cartes_lignes = screen.get_width() // (w + delta)
         for i in range(len(self.cartes)):
-            x = (i % nb_cartes_lignes) * (W + delta)
-            y = (i // nb_cartes_lignes) * (L + delta)
+            x = (i % nb_cartes_lignes) * (w + delta)
+            y = (i // nb_cartes_lignes) * (l + delta)
             self.cartes[i].dessine(screen, x, y)
 
         pygame.display.flip()
