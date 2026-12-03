@@ -19,10 +19,8 @@ class RobotRandom(Entite):
                 nb_des = 2
 
         if nb_des == 2:
-            if (
-                input("(Gare) Vous avez 2 dés. Voulez-vous lancer les deux ? [y/n] ")
-                == "y"
-            ):
+            k=random.randint(0,1)
+            if k==0:
                 print("Vous lancez 2 dés...")
                 time.sleep(1)
                 de1 = random.randint(1, 6)
@@ -55,7 +53,7 @@ class RobotRandom(Entite):
             if monument.nom == "Tour radio" and monument.est_construit:
                 p=random.randint(0,1)
                 if p==0:
-                    de = self.lancer()
+                    de, double = self.lancer()
                     break
 
         # active les effets des cartes du joueur
@@ -98,16 +96,17 @@ class RobotRandom(Entite):
             for i in range (len(reserve.cartes)):
                 if reserve.cartes[i][1] >0:
                     if self.argent>=reserve.cartes[i][0].prix:
-                        m.append(reserve_cartes[i][0])
-            p=random.randint(0,len(m))
-            bat=m[p]
-            self.payer(banque, bat.prix)
-            for j in range (len(reserve.cartes)):
-                if bat.nom==reserve.cartes[i][0].nom:
-                    reserve.cartes[i][1] -= 1
+                        m.append(reserve.cartes[i][0])
+            if len(m)!=0:
+                p=random.randint(0,len(m)-1)
+                bat=m[p]
+                self.payer(banque, bat.prix)
+                for j in range (len(reserve.cartes)):
+                    if bat.nom==reserve.cartes[j][0].nom:
+                        reserve.cartes[j][1] -= 1
             # on ajoute une copie de la carte au joueur
-            self.ajouter_carte(copy.deepcopy(bat))
-            print(f"Vous avez acheté le bâtiment : {bat.nom}")
-            print(f"\nVous avez maintenant {self.argent}$ \n")
+                self.ajouter_carte(copy.deepcopy(bat))
+                print(f"Vous avez acheté le bâtiment : {bat.nom}")
+                print(f"\nVous avez maintenant {self.argent}$ \n")
 
         return double  # renvoie un booléen pour savoir si le joueur rejoue

@@ -19,10 +19,13 @@ class Joueur(Entite):
                 nb_des = 2
 
         if nb_des == 2:
-            if (
-                input("(Gare) Vous avez 2 dés. Voulez-vous lancer les deux ? [y/n] ")
-                == "y"
-            ):
+            while True:
+                choix =  input("(Gare) Vous avez 2 dés. Voulez-vous lancer les deux ? [y/n] ")
+                if choix=='y' or choix=='n':
+                    break
+                print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
+
+            if choix== "y":
                 print("Vous lancez 2 dés...")
                 time.sleep(1)
                 de1 = random.randint(1, 6)
@@ -33,11 +36,13 @@ class Joueur(Entite):
                 print(f"Le total est donc {de}")
                 if de1 == de2:
                     double = True
+
             else:
                 print("Vous lancez un dé...")
                 time.sleep(1)
                 de = random.randint(1, 6)
                 print(f"Le résultat est {de}")
+
         else:
             print("Vous lancez un dé...")
             time.sleep(1)
@@ -53,7 +58,13 @@ class Joueur(Entite):
         # la tour radio permet de relancer les dés
         for monument in self.monuments:
             if monument.nom == "Tour radio" and monument.est_construit:
-                if input("(Tour radio) Voulez-vous relancer vos dés ? [y/n] ") == "y":
+                while True:
+                    choix1 =  input("(Tour radio) Voulez-vous relancer vos dés ? [y/n] ") 
+                    if choix1=='y' or choix1=='n':
+                        break
+                print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
+            
+                if choix1 == "y":
                     de, double = self.lancer()
                     break
 
@@ -73,11 +84,29 @@ class Joueur(Entite):
         # choix des monuments/cartes
         continuer = True
 
+        while True:
+            choix2 =  input("Voulez-vous construire un de vos monuments ? [y/n] ")
+            if choix2=='y' or choix2=='n':
+                break
+            print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
+                    
+        
         while (
             continuer
-            and input("Voulez-vous construire un de vos monuments ? [y/n] ") == "y"
+            and choix2 == "y"
         ):
-            nom = input("Entrez le choix du monument (nom du monument) : ")
+            while True:
+                choix3 =  input("Entrez le choix du monument (nom du monument) : ")
+                monument1=False
+                for monument in self.monuments:
+                    if choix3==monument:
+                        monument1=monument
+                        break
+                if monument1!=False:
+                    break
+                print(f"Veuillez choisir un monument existant.")
+
+            nom = choix3
             cpt = 0
             for monument in self.monuments:
                 if nom == monument.nom:
@@ -97,8 +126,25 @@ class Joueur(Entite):
 
         if continuer:
             reserve.etat()
-        while continuer and input("Voulez-vous acheter un bâtiment ? [y/n] ") == "y":
-            nom = input("Entrez le choix du bâtiment (nom de la carte) : ")
+
+        while True:
+            choix4 =  input("Voulez-vous construire un bâtiment ? [y/n] ")
+            if choix4=='y' or choix4=='n':
+                break
+            print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
+
+        while continuer and choix4 == "y":
+            while True:
+                choix5 =  input("Entrez le choix du bâtiment (nom de la carte) : ")
+                bat1=False
+                for bat in reserve: #### PB : si la carte n'est plus dispo dans la réserve, que faire ?
+                    if choix5==bat:
+                        bat1=bat
+                        break
+                if bat1!=False:
+                    break
+                print(f"Veuillez choisir un bâtiment existant.")
+            nom = choix5
             cpt = 0
             for carte in reserve.cartes:
                 if nom == carte[0].nom:
