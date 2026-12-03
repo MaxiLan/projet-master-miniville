@@ -139,6 +139,8 @@ class Jeu:
 
     def jouer(self):
         """Réalise le tour complet du joueur courant"""
+        jaune = "\033[33m"
+        reset = "\033[0m"
 
         joueur = self._joueurs[self._joueur_courant]
         # joueur.dessine(screen)
@@ -147,7 +149,7 @@ class Jeu:
         joueurs_restants = [j for j in self._joueurs if j.id != self._joueur_courant]
 
         print(
-            f"===========================Le joueur {self._joueur_courant+1} joue son tour==========================="
+            f"===================================Le joueur {self._joueur_courant+1} joue son tour==================================="
         )
         time.sleep(1)
         joueur.etat()
@@ -158,7 +160,7 @@ class Jeu:
         if double:
             for monument in joueur.monuments:
                 if monument.nom == "Parc d'attractions" and monument.est_construit:
-                    print("(Parc d'attractions) Vous rejouez !")
+                    print(f"{jaune}(Parc d'attractions){reset} Vous rejouez !")
                     joueur.tour(self._banque, self._reserve, joueurs_restants)
                     break
 

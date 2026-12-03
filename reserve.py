@@ -37,10 +37,24 @@ class Reserve:
         ]
 
     def etat(self):
-        print("Cartes de la réserve :")
+        vert = "\033[32m"
+        bleu = "\033[34m"
+        rose = "\033[95m"
+        rouge = "\033[31m"
+        reset = "\033[0m"
+
+        print("Cartes de la réserve : <[quantité] Nom (numéro) prix>")
         s = ""
         for carte in self.cartes:
-            s += f"- [{carte[1]}] {carte[0].nom} ${carte[0].prix};\n"
+            nums = " ".join([str(num) for num in carte[0].numeros])
+            if carte[0].couleur == "Bleu":
+                s += f"- [{carte[1]}] {bleu}{carte[0].nom}{reset} ({nums}) {carte[0].prix}$ : {carte[0].explication()}; \n"
+            elif carte[0].couleur == "Vert":
+                s += f"- [{carte[1]}] {vert}{carte[0].nom}{reset} ({nums}) {carte[0].prix}$ : {carte[0].explication()}; \n"
+            if carte[0].couleur == "Violet":
+                s += f"- [{carte[1]}] {rose}{carte[0].nom}{reset} ({nums}) {carte[0].prix}$ : {carte[0].explication()}; \n"
+            if carte[0].couleur == "Rouge":
+                s += f"- [{carte[1]}] {rouge}{carte[0].nom}{reset} ({nums}) {carte[0].prix}$ : {carte[0].explication()}; \n"
         print(s)
 
     def dessine(self):

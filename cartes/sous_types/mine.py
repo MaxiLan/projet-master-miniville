@@ -7,9 +7,12 @@ class Mine(Roue):
         self._activable = True
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
-        # à chaque tour, banque paye 5 pièces
+        reset = "\033[0m"
+        bleu = "\033[34m"
         res = banque.payer(joueur_p, 5)
-        print(f"[Joueur {joueur_p.id+1}] (Mine) La banque vous donne {res}")
+        print(
+            f"[Joueur {joueur_p.id+1}] {bleu}({self.nom}){reset} La banque vous donne {res}"
+        )
 
     def explication(self) -> str:
         return "Recevez 5 pièces de la banque"

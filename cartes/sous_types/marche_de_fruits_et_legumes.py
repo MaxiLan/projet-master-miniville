@@ -11,14 +11,15 @@ class Marche_de_fruits_et_legumes(Tomate):
         )
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
-        # Pendant le tour du joueur, la banque paye 2*nbr d'établissements blé que le joueur possède
+        reset = "\033[0m"
+        vert = "\033[32m"
         s = 0
         for carte in joueur_p.cartes:
             if carte.type == "Blé":
                 s += 2
         res = banque.payer(joueur_p, s)
         print(
-            f"[Joueur {joueur_p.id+1}] (Marché de fruits et légumes) La banque vous donne {res}"
+            f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {res}"
         )
 
     def explication(self) -> str:

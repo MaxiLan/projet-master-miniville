@@ -65,6 +65,12 @@ class Entite(ABC):
 
     def etat(self):
         """Affiche l'état de l'entité"""
+        vert = "\033[32m"
+        jaune = "\033[33m"
+        bleu = "\033[34m"
+        rose = "\033[95m"
+        rouge = "\033[31m"
+        reset = "\033[0m"
 
         print("Voici votre état")
         print(f"<Argent> : {self.argent}$")
@@ -72,15 +78,23 @@ class Entite(ABC):
         s = ""
         for monument in self.monuments:
             if monument.est_construit:
-                s += f"- - {monument.nom} (construit); \n"
+                s += f"- {jaune}{monument.nom}{reset} (construit) : {monument.explication()}; \n"
             else:
-                s += f"- {monument.nom} (pas construit)  -> prix : {monument.prix}$; \n"
+                s += f"- {jaune}{monument.nom}{reset} (pas construit), prix -> {monument.prix}$ : {monument.explication()}; \n"
 
         print(f"<Monuments> : \n{s}")
 
         s = ""
         for carte in self.cartes:
-            s += f"- {carte.nom}; \n"
+            nums = " ".join([str(num) for num in carte.numeros])
+            if carte.couleur == "Bleu":
+                s += f"- {bleu}{carte.nom}{reset} ({nums}) : {carte.explication()}; \n"
+            elif carte.couleur == "Vert":
+                s += f"- {vert}{carte.nom}{reset} ({nums}) : {carte.explication()}; \n"
+            if carte.couleur == "Violet":
+                s += f"- {rose}{carte.nom}{reset} ({nums}) : {carte.explication()}; \n"
+            if carte.couleur == "Rouge":
+                s += f"- {rouge}{carte.nom}{reset} ({nums}) : {carte.explication()}; \n"
         print(f"<Cartes> : \n{s}")
 
     @abstractmethod

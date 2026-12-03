@@ -48,12 +48,20 @@ class Joueur(Entite):
 
     def tour(self, banque, reserve, joueurs_restants):
         """Réalise un tour du joueur"""
+        jaune = "\033[33m"
+        reset = "\033[0m"
+
         de, double = self.lancer()
 
         # la tour radio permet de relancer les dés
         for monument in self.monuments:
             if monument.nom == "Tour radio" and monument.est_construit:
-                if input("(Tour radio) Voulez-vous relancer vos dés ? [y/n] ") == "y":
+                if (
+                    input(
+                        f"{jaune}(Tour radio){reset} Voulez-vous relancer vos dés ? [y/n] "
+                    )
+                    == "y"
+                ):
                     de, double = self.lancer()
                     break
 
@@ -65,7 +73,9 @@ class Joueur(Entite):
         # regarder chez les autres joueurs si l'effet est activable
         for j in joueurs_restants:
             for carte in j.cartes:
-                if de in carte.numeros and (carte.couleur=="Bleu" or carte.couleur=="Rouge"):
+                if de in carte.numeros and (
+                    carte.couleur == "Bleu" or carte.couleur == "Rouge"
+                ):
                     carte.effet(self, j, joueurs_restants, banque, reserve)
 
         print(f"\nVous avez maintenant {self.argent}$ \n")

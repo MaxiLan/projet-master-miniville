@@ -7,8 +7,12 @@ class Champs_de_ble(Ble):
         self._activable = True
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+        reset = "\033[0m"
+        bleu = "\033[34m"
         res = banque.payer(joueur_p, 1)
-        print(f"[Joueur {joueur_p.id+1}] ({self.nom}) La banque vous donne {res}")
+        print(
+            f"[Joueur {joueur_p.id+1}] {bleu}({self.nom}){reset} La banque vous donne {res}"
+        )
 
     def explication(self) -> str:
         return "Recevez une pièce de la banque"

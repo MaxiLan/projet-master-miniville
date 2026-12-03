@@ -6,8 +6,10 @@ class Centre_d_affaires(Special):
         super().__init__("Centre d'affaires", 8, [6], "img/centre_d_affaires.png")
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+        reset = "\033[0m"
+        violet = "\033[95m"
         choix = input(
-            f"({self.nom}) Voulez-vous échanger une carte avec un autre joueur ? [y/n] : "
+            f"{violet}({self.nom}){reset} Voulez-vous échanger une carte avec un autre joueur ? [y/n] : "
         )
         if choix != "y":
             return
@@ -52,7 +54,7 @@ class Centre_d_affaires(Special):
                 print("Cette carte n'existe pas")
 
     def explication(self) -> str:
-        return ""
+        return "Vous pouvez échanger avec le joueur de votre choix un établissement qui ne soit pas de type 'Antenne'"
 
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

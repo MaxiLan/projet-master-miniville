@@ -6,12 +6,14 @@ class Chaine_de_television(Special):
         super().__init__("Chaine de télévision", 7, [6], "img/chaine_de_television.png")
 
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+        reset = "\033[0m"
+        violet = "\033[95m"
         choix = liste_joueurs[0].id
         choix_valides = [j.id for j in liste_joueurs]
         continuer = True
         while continuer:
             choix = input(
-                f"({self.nom}) Choisissez un joueur qui vous paierai 5$ (son numéro) : "
+                f"{violet}({self.nom}){reset} Choisissez un joueur qui vous paierai 5$ (son numéro) : "
             )
             choix = int(choix) - 1
             if choix in choix_valides:
