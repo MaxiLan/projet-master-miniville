@@ -85,19 +85,6 @@ class Jeu:
             joueur.cartes = [
                 Champs_de_ble(),
                 Boulangerie(),
-                Mine(),  # pour tester
-                Restaurant(),
-                Stade(),
-                Superette(),
-                Tour_radio(),
-                Verger(),
-                Fromagerie(),
-                Marche_de_fruits_et_legumes(),
-                Chaine_de_television(),
-                Fabrique_de_meubles(),
-                Foret(),
-                Ferme(),
-                Centre_d_affaires(),
             ]
             self._joueurs.append(joueur)
 
@@ -117,19 +104,6 @@ class Jeu:
             joueur.cartes = [
                 Champs_de_ble(),
                 Boulangerie(),
-                Mine(),  # pour tester
-                Restaurant(),
-                Stade(),
-                Superette(),
-                Tour_radio(),
-                Verger(),
-                Fromagerie(),
-                Marche_de_fruits_et_legumes(),
-                Chaine_de_television(),
-                Fabrique_de_meubles(),
-                Foret(),
-                Ferme(),
-                Centre_d_affaires(),
             ]
             self._joueurs.append(joueur)
 
