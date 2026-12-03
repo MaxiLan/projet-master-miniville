@@ -9,7 +9,6 @@ class Carte(ABC):
         self._type = type
         self._prix = prix
         self._numeros = numeros
-        self._activable = False
         self.img = pygame.image.load(img)
         self._couleur=couleur
 
@@ -28,10 +27,6 @@ class Carte(ABC):
     @property
     def numeros(self):
         return self._numeros
-
-    @property
-    def activable(self):
-        return self._activable
 
     @property
     def couleur(self):
