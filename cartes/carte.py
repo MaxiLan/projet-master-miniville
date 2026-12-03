@@ -1,17 +1,17 @@
 from abc import ABC, abstractmethod
 
-import pygame
-
 
 class Carte(ABC):
-    def __init__(self, nom: str, type: str, prix: int, numeros: list, img: str,couleur:str):
+    def __init__(
+        self, nom: str, type: str, prix: int, numeros: list, couleur: str, img: str
+    ):
         self._nom = nom
         self._type = type
         self._prix = prix
         self._numeros = numeros
         self._activable = False
-        self.img = pygame.image.load(img)
-        self._couleur=couleur
+        self._couleur = couleur
+        self._img = img  # pygame.image.load(img)
 
     @property
     def nom(self):
@@ -36,7 +36,11 @@ class Carte(ABC):
     @property
     def couleur(self):
         return self._couleur
-        
+
+    @property
+    def img(self):
+        return self._img
+
     @abstractmethod
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
         """Execute l'effet de la carte
@@ -49,5 +53,6 @@ class Carte(ABC):
         pass
 
     @abstractmethod
-    def dessine(self, screen, x: int, y: int):
+    def dessine(self, screen, x: int, y: int):  # NON FONCTIONNEL
+        """Dessine la carte sur l'objet screen aux coordonnées (x, y)"""
         pass

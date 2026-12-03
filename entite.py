@@ -6,29 +6,35 @@ class Entite(ABC):
         self._id = id
         self.monuments = []
         self.cartes = []
-        self.argent = 0
+        self._argent = 0
 
     @property
     def id(self):
         return self._id
 
-    def recevoir(self, somme: int):
-        self.argent += somme
+    @property
+    def argent(self):
+        return self._argent
 
-    def payer(self, entite, somme: int):
-        """Le joueur paye la banque ou un joueur
-        -entite: désigne la banque ou un autre joueur
+    def recevoir(self, somme: int):
+        self._argent += somme
+
+    def payer(self, beneficiaire, somme: int):
+        """Le joueur paye le bénéficiaire
+        -bénéficiaire: objet Banque ou Entite
         -somme: somme à payer
         """
         q = min(somme, self.argent)
-        self.argent -= q
-        entite.recevoir(q)
+        self._argent -= q
+        beneficiaire.recevoir(q)
         return q  # on renvoie le vrai montant payé
 
     def ajouter_carte(self, carte):
         self.cartes.append(carte)
 
     def etat(self):
+        """Affiche l'état de l'entité"""
+
         print("Voici votre état")
         print(f"<Argent> : {self.argent}$")
 

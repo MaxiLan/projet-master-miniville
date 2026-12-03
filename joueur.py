@@ -2,8 +2,6 @@ import copy
 import random
 import time
 
-import pygame
-
 from entite import Entite
 
 
@@ -127,9 +125,20 @@ class Joueur(Entite):
                 )  # traverse toutes les cartes de la reserve sans trouver
         return double  # renvoie un booléen pour savoir si le joueur rejoue
 
-    def dessine(self, screen):
+    def dessine(self, screen):  # NON FONCTIONNEL
+        """Dessine ce qui est necéssaire pour le tour du joueur"""
+
+        """
         print("dessine....")
         screen.fill("white")
+
+        font1 = pygame.font.SysFont("Adwaita Mono", 20)
+        txt1 = font1.render(f"Le joueur {self.id+1} joue son tour", True, (0, 0, 0))
+        screen.blit(txt1, (screen.get_width() // 2 - txt1.get_width() // 2, 0))
+
+        font2 = pygame.font.SysFont("Adwaita Mono", 15)
+        txt2 = font2.render(f"Voici vos cartes :", True, (0, 0, 0))
+        screen.blit(txt2, (0, txt1.get_height()))
 
         # largeur/hauteur des cartes
         w = 130
@@ -139,7 +148,8 @@ class Joueur(Entite):
         nb_cartes_lignes = screen.get_width() // (w + delta)
         for i in range(len(self.cartes)):
             x = (i % nb_cartes_lignes) * (w + delta)
-            y = (i // nb_cartes_lignes) * (l + delta)
+            y = (i // nb_cartes_lignes) * (l + delta) + 50
             self.cartes[i].dessine(screen, x, y)
 
         pygame.display.flip()
+        """

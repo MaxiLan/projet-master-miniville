@@ -21,31 +21,60 @@ from cartes.sous_types.tour_radio import Tour_radio
 from cartes.sous_types.verger import Verger
 from joueur import Joueur
 from reserve import Reserve
+from robot import RobotRandom
 
 
 class Jeu:
-    def __init__(self, nb_joueurs):
-        self.banque = Banque()
-        self.reserve = Reserve()
-        self.nb_joueurs = nb_joueurs
-        self.joueurs = []
-        self.joueur_courant = 0  # id du joueur dont c'est le tour
-        self.est_fini = False
-
+    def __init__(self):
         """Initialisation de la partie :
-            - ajout des joueurs à la partie 
-            - distribution des cartes de départ
-            - joueur qui débute la partie """
-        if nb_joueurs <= 1:
-            raise ValueError("Il n'y a pas assez de joueurs pour lancer la partie.")
-        elif nb_joueurs >= 5:
-            raise ValueError("Il y a trop de joueurs pour lancer la partie.")
+        - ajout des joueurs à la partie
+        - distribution des cartes de départ
+        - joueur qui commence la partie
+        """
+        print("Une nouvelle partie commence...")
+        time.sleep(1)
+
+        nb_joueurs = 0
+        while nb_joueurs > 4 or nb_joueurs < 2:
+            nb_joueurs = int(input("Nombre de joueurs (entre 2 et 4): "))
+
+        nb_robots = -1
+        while nb_robots < 0 or nb_robots > nb_joueurs - 1:
+            nb_robots = nb_joueurs - int(
+                input("Nombre de vrais personnes (hors bot) : ")
+            )
+
+        print(
+            f"\nLa partie sera donc composée de {nb_joueurs-nb_robots} joueur.euse(s) (vous) et de {nb_robots} robot(s)"
+        )
+        print(
+            f"Les numéros de 1 à {nb_joueurs-nb_robots} vous sont attribués, choisissez votre numéro..."
+        )
+        time.sleep(2)
+
+        # id du joueur dont c'est le tour
+        self._joueur_courant = -1
+        while self._joueur_courant < 0 or self._joueur_courant > nb_joueurs - 1:
+            self._joueur_courant = (
+                int(
+                    input(
+                        "Quel joueur.euse a visité un parc d'attractions le plus récemment (numéro du joueur) : "
+                    )
+                )
+                - 1
+            )
+
+        self._banque = Banque()
+        self._reserve = Reserve()
+        self._nb_joueurs = nb_joueurs
+        self._joueurs = []
+        self._est_fini = False
 
         for i in range(nb_joueurs):
             joueur = Joueur(i)
 
             # argent de départ
-            self.banque.payer(joueur, 3)
+            self._banque.payer(joueur, 3)
 
             # cartes de départ
             joueur.monuments = [
@@ -71,47 +100,73 @@ class Jeu:
                 Ferme(),
                 Centre_d_affaires(),
             ]
-            self.joueurs.append(joueur)
+            self._joueurs.append(joueur)
 
-        """
-        S = []
-        k = int(
-            input(
-                "Qui est le joueur qui a visité un parc d'attractions le plus récemment ?"
-            )
-        )
-        S.append(
-            self.joueurs[k - 1 :]
-        )  # décalage d'indice car joueur 0 ici = joueur 1 réellement
-        S.append(self.joueurs[0 : k - 1])
-        self.joueurs = S[0] + S[1]
-        """
+        for i in range(nb_robots):
+            joueur = RobotRandom(nb_joueurs - nb_robots + i)
 
-    def jouer(self, screen):
-        """Réalise un tour de jeu (chacun des joueurs de la partie joue)"""
-        joueur = self.joueurs[self.joueur_courant]
-        joueur.dessine(screen)
+            # argent de départ
+            self._banque.payer(joueur, 3)
+
+            # cartes de départ
+            joueur.monuments = [
+                Gare(),
+                Centre_commercial(),
+                Tour_radio(),
+                Parc_d_attractions(),
+            ]
+            joueur.cartes = [
+                Champs_de_ble(),
+                Boulangerie(),
+                Mine(),  # pour tester
+                Restaurant(),
+                Stade(),
+                Superette(),
+                Tour_radio(),
+                Verger(),
+                Fromagerie(),
+                Marche_de_fruits_et_legumes(),
+                Chaine_de_television(),
+                Fabrique_de_meubles(),
+                Foret(),
+                Ferme(),
+                Centre_d_affaires(),
+            ]
+            self._joueurs.append(joueur)
+
+    @property
+    def est_fini(self):
+        return self._est_fini
+
+    def jouer(self):
+        """Réalise le tour complet du joueur courant"""
+
+        joueur = self._joueurs[self._joueur_courant]
+        # joueur.dessine(screen)
+
         # liste des joueurs sans le joueur actif
-        joueurs_restants = [j for j in self.joueurs if j.id != self.joueur_courant]
+        joueurs_restants = [j for j in self._joueurs if j.id != self._joueur_courant]
 
-        print(f"----------Le joueur {self.joueur_courant+1} joue son tour----------")
+        print(
+            f"======================Le joueur {self._joueur_courant+1} joue son tour======================"
+        )
         time.sleep(1)
         joueur.etat()
         time.sleep(3)
-        double = joueur.tour(self.banque, self.reserve, joueurs_restants)
+        double = joueur.tour(self._banque, self._reserve, joueurs_restants)
 
         # le joueur rejoue avec le parc d'attractions
         if double:
             for monument in joueur.monuments:
                 if monument.nom == "Parc d'attractions" and monument.est_construit:
                     print("(Parc d'attractions) Vous rejouez !")
-                    joueur.tour(self.banque, self.reserve, joueurs_restants)
+                    joueur.tour(self._banque, self._reserve, joueurs_restants)
                     break
 
         input("> Continuer [entrée] <")
 
-        # fin de la partie si un joueur possède tous les monuments
-        self.est_fini = all([monument.est_construit for monument in joueur.monuments])
-        if self.est_fini:
-            print(f"Le joueur {self.joueur_courant+1} a gagné !")
-        self.joueur_courant = (self.joueur_courant + 1) % self.nb_joueurs
+        # fin de la partie si un joueur a construit tous ses monuments
+        self._est_fini = all([monument.est_construit for monument in joueur.monuments])
+        if self._est_fini:
+            print(f"Le joueur {self._joueur_courant+1} a gagné !")
+        self._joueur_courant = (self._joueur_courant + 1) % self._nb_joueurs
