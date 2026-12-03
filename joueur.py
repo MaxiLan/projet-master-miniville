@@ -67,7 +67,7 @@ class Joueur(Entite):
         # regarder chez les autres joueurs si l'effet est activable
         for j in joueurs_restants:
             for carte in j.cartes:
-                if de in carte.numeros and (carte.couleur=="Bleu"):
+                if de in carte.numeros and (carte.couleur=="Bleu" or carte.couleur=="Rouge"):
                     carte.effet(self, j, joueurs_restants, banque, reserve)
 
         print(f"\nVous avez maintenant {self.argent}$ \n")

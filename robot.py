@@ -53,7 +53,8 @@ class RobotRandom(Entite):
         # la tour radio permet de relancer les dés
         for monument in self.monuments:
             if monument.nom == "Tour radio" and monument.est_construit:
-                if input("(Tour radio) Voulez-vous relancer vos dés ? [y/n] ") == "y":
+                p=random.randint(0,1)
+                if p==0:
                     de = self.lancer()
                     break
 
