@@ -19,5 +19,8 @@ class Superette(Brioche):
                 )
             break
 
+    def explication(self) -> str:
+        return "Recevez 3 pièces de la banque"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

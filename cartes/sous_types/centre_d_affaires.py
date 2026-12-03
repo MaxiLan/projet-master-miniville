@@ -51,5 +51,8 @@ class Centre_d_affaires(Special):
             if cpt == len(choix_joueur.cartes):
                 print("Cette carte n'existe pas")
 
+    def explication(self) -> str:
+        return ""
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 
 class Carte(ABC):
     def __init__(
-        self, nom: str, type: str, prix: int, numeros: list, couleur: str, img: str
+        self, nom: str, type: str, prix: int, numeros: list, img: str, couleur: str
     ):
         self._nom = nom
         self._type = type
@@ -43,12 +43,33 @@ class Carte(ABC):
 
     @abstractmethod
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
-        """Execute l'effet de la carte
-        -joueur_t: joueur dont c'est le tour
-        -joueur_p: joueur qui possède la carte
-        -liste_joueurs: liste des joueurs de la partie, sans le joueur qui joue.
-        -banque: Banque de la partie
-        -reserve: Réserve de la partie
+        """
+        Execute l'effet de la carte.
+
+        Parameters
+        ----------
+        joueur_t : Joueur
+            Joueur dont c'est le tour.
+        joueur_p : Joueur
+            Joueur qui possède la carte.
+        liste_joueurs: [Joueur]
+            Liste des joueurs de la partie, sans le joueur qui joue.
+        banque : Banque
+            Banque de la partie
+        reserve : Reserve
+            Réserve de la partie
+        """
+        pass
+
+    @abstractmethod
+    def explication(self) -> str:
+        """
+        Renvoie l'explication de l'effet de la carte.
+
+        Returns
+        -------
+        str
+            L'explication de l'effet de la carte.
         """
         pass
 

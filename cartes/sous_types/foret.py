@@ -9,5 +9,8 @@ class Foret(Roue):
     def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
         banque.payer(joueur_p, 1)
 
+    def explication(self) -> str:
+        return "Recevez 1 pièce de la banque"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

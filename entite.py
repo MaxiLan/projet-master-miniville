@@ -17,13 +17,44 @@ class Entite(ABC):
         return self._argent
 
     def recevoir(self, somme: int):
+        """
+        La banque reçoit de l'argent.
+
+        Parameters
+        ----------
+        somme : int
+            Somme positive d'argent à recevoir.
+
+        Raises
+        ------
+        ValueError
+            Si `somme` est négatif.
+        """
+        if somme < 0:
+            raise ValueError("La somme d'argent à recevoir ne peut pas être négative")
+
         self._argent += somme
 
     def payer(self, beneficiaire, somme: int):
-        """Le joueur paye le bénéficiaire
-        -bénéficiaire: objet Banque ou Entite
-        -somme: somme à payer
         """
+        La banque paye le bénéficiaire.
+
+        Parameters
+        ----------
+        beneficiaire :  Entite or Banque
+            Bénéficiaire du paiement
+        somme : int
+            Somme positive d'argent à payer.
+
+        Raises
+        ------
+        ValueError
+            Si `somme` est négatif.
+        """
+
+        if somme < 0:
+            raise ValueError("La somme d'argent à payer ne peut pas être négative")
+
         q = min(somme, self.argent)
         self._argent -= q
         beneficiaire.recevoir(q)
@@ -40,8 +71,10 @@ class Entite(ABC):
 
         s = ""
         for monument in self.monuments:
-            construit = "" if monument.est_construit else "pas "
-            s += f"- {monument.nom} {monument.prix}$ ({construit}construit); \n"
+            if monument.est_construit:
+                s += f"- - {monument.nom} (construit); \n"
+            else:
+                s += f"- {monument.nom} (pas construit)  -> prix : {monument.prix}$; \n"
 
         print(f"<Monuments> : \n{s}")
 

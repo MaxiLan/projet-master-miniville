@@ -10,5 +10,8 @@ class Tour_radio(Monument):
         # joueur.relancer(c)
         pass
 
+    def explication(self) -> str:
+        return "Une fois par tour, vous pouvez choisir de relancer vos dés"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

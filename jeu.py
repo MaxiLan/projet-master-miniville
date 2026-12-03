@@ -26,10 +26,9 @@ from robot import RobotRandom
 
 class Jeu:
     def __init__(self):
-        """Initialisation de la partie :
-        - ajout des joueurs à la partie
-        - distribution des cartes de départ
-        - joueur qui commence la partie
+        """
+        Initialise la partie: nombre de joueurs, ajout des joueurs à la partie, distribution des cartes/argent de départ
+        et joueur qui commence la partie.
         """
         print("Une nouvelle partie commence...")
         time.sleep(1)
@@ -50,7 +49,7 @@ class Jeu:
         print(
             f"Les numéros de 1 à {nb_joueurs-nb_robots} vous sont attribués, choisissez votre numéro..."
         )
-        time.sleep(2)
+        time.sleep(1)
 
         # id du joueur dont c'est le tour
         self._joueur_courant = -1
@@ -148,7 +147,7 @@ class Jeu:
         joueurs_restants = [j for j in self._joueurs if j.id != self._joueur_courant]
 
         print(
-            f"======================Le joueur {self._joueur_courant+1} joue son tour======================"
+            f"===========================Le joueur {self._joueur_courant+1} joue son tour==========================="
         )
         time.sleep(1)
         joueur.etat()
@@ -163,7 +162,7 @@ class Jeu:
                     joueur.tour(self._banque, self._reserve, joueurs_restants)
                     break
 
-        input("> Continuer [entrée] <")
+        input("\n>> Continuer [entrée] <<")
 
         # fin de la partie si un joueur a construit tous ses monuments
         self._est_fini = all([monument.est_construit for monument in joueur.monuments])

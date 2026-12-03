@@ -12,5 +12,8 @@ class Gare(Monument):
         pass
         # ici, effet déjà mis dans joueur : méthode lancer
 
+    def explication(self) -> str:
+        return "Vous pouvez lancer deux dés"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

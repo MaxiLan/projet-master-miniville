@@ -10,5 +10,8 @@ class Ferme(Vache):
         res = banque.payer(joueur_p, 1)
         print(f"[Joueur {joueur_p.id+1}] ({self.nom}) La banque vous donne {res}$")
 
+    def explication(self) -> str:
+        return "Recevez 1 pièce de la banque"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

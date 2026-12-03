@@ -10,5 +10,8 @@ class Fromagerie(Usine):
             if carte.type == "Vache":
                 banque.payer(joueur_p, 3)
 
+    def explication(self) -> str:
+        return "Recevez 3 pièces de la banque pour chaque établissement de type 'Vache' que vous possédez."
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

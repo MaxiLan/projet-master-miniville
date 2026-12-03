@@ -21,5 +21,8 @@ class Marche_de_fruits_et_legumes(Tomate):
             f"[Joueur {joueur_p.id+1}] (Marché de fruits et légumes) La banque vous donne {res}"
         )
 
+    def explication(self) -> str:
+        return "Recevez 2 pièces de la banque pour chaque établissement de type 'Blé' que vous possédez"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

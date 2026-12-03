@@ -11,5 +11,8 @@ class Stade(Special):
             res += joueur.payer(joueur_p, 2)
         print(f"({self.nom}) Les autres joueurs vous donnent au total {res}$")
 
+    def explication(self) -> str:
+        return "Recevez 2 pièces de la part de chaque autre joueur"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

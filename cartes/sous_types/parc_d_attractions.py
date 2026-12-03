@@ -11,5 +11,8 @@ class Parc_d_attractions(Monument):
         # joueur.relancer(True)
         pass
 
+    def explication(self) -> str:
+        return "Si votre jet de dés est un double, rejouez un tour après celui ci"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

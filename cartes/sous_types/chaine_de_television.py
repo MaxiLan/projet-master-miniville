@@ -28,5 +28,8 @@ class Chaine_de_television(Special):
         res = choix_joueur.payer(joueur_p, 5)
         print(f"Le joueur {choix+1} vous donne {res}$")
 
+    def explication(self) -> str:
+        return "Recevez 5 pièces du joueur de votre choix"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

@@ -11,5 +11,8 @@ class Mine(Roue):
         res = banque.payer(joueur_p, 5)
         print(f"[Joueur {joueur_p.id+1}] (Mine) La banque vous donne {res}")
 
+    def explication(self) -> str:
+        return "Recevez 5 pièces de la banque"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))

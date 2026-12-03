@@ -20,5 +20,8 @@ class Restaurant(Tasse):
 
             break
 
+    def explication(self) -> str:
+        return "Recevez 2 pièces du joueur qui a lancé les dés"
+
     def dessine(self, screen, x: int, y: int):
         screen.blit(self.img, (x, y))
