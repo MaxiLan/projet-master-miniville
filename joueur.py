@@ -1,7 +1,10 @@
 import copy
 import random
 import time
+from unittest.mock import patch
 
+
+from cartes.sous_types.gare import Gare
 from entite import Entite
 
 
@@ -91,10 +94,7 @@ class Joueur(Entite):
             print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
                     
         
-        while (
-            continuer
-            and choix2 == "y"
-        ):
+        while (continuer and choix2 == "y"):
             while True:
                 choix3 =  input("Entrez le choix du monument (nom du monument) : ")
                 monument1=False
@@ -110,15 +110,16 @@ class Joueur(Entite):
             cpt = 0
             for monument in self.monuments:
                 if nom == monument.nom:
-                    if self.argent >= monument.prix :
+                    if self.argent >= monument.prix and monument.est_construit == False:
                         monument.est_construit = True
                         self.payer(banque, monument.prix)
                         print(f"Vous avez construit le monument : {nom}")
                         print(f"\nVous avez maintenant {self.argent}$ \n")
                         continuer = False
                         break
-                    elif monument.est_construit == False:
+                    elif monument.est_construit == True:
                         print("Le monument est déjà construit")
+                        break
                     else:
                         print("Vous n'avez pas assez d'argent")
                         break
@@ -173,6 +174,40 @@ class Joueur(Entite):
                 )  # traverse toutes les cartes de la reserve sans trouver
         return double  # renvoie un booléen pour savoir si le joueur rejoue
 
+    @staticmethod
+    def test_non_regression_joueur() :
+        random.seed(9)
+        joueur=Joueur(0)
+
+        #test lancer 1 dé (sans Gare)
+        with patch("builtins.input", return_value="y"):
+            de, double = joueur.lancer()
+        
+        assert 0 < de < 7
+        assert double is False
+
+        #test lancer 2 dés (avec Gare)
+        joueur.monuments = [Gare()]
+        joueur.monuments[0].est_construit = True
+
+        # contourner utilisation de input
+        with patch("builtins.input", return_value="y"):
+            de, double = joueur.lancer()
+
+        assert 1 < de < 13
+        assert double is True
+
+        #test lancer 1 dé (avec Gare)
+        # contourner utilisation de input
+        with patch("builtins.input", return_value="n"):
+            de, double = joueur.lancer()
+        
+        assert 0 < de < 7
+        assert double is False
+
+        print("Tous les tests sont passés ✓")
+
+    
     def dessine(self, screen):  # NON FONCTIONNEL
         """Dessine ce qui est necéssaire pour le tour du joueur"""
 
