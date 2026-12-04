@@ -98,11 +98,11 @@ class Jeu:
                 print("Veuillez entrer un nombre entier valide.")
                 continue
                         
-            if self._joueur_courant >= 0 or self._joueur_courant <= nb_joueurs - 1:
+            if self._joueur_courant >= 1 and self._joueur_courant <= nb_joueurs:
                break
                         
-            print("Veuillez entrer un nombre entre 2 et 4.")
-                
+            print(f"Veuillez entrer un nombre entre 1 et {nb_joueurs}.")
+        self._joueur_courant=self._joueur_courant-1
 
         self._banque = Banque()
         self._reserve = Reserve()

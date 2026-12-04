@@ -62,7 +62,7 @@ class Joueur(Entite):
                     choix1 =  input("(Tour radio) Voulez-vous relancer vos dés ? [y/n] ") 
                     if choix1=='y' or choix1=='n':
                         break
-                print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
+                    print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
             
                 if choix1 == "y":
                     de, double = self.lancer()
@@ -99,7 +99,7 @@ class Joueur(Entite):
                 choix3 =  input("Entrez le choix du monument (nom du monument) : ")
                 monument1=False
                 for monument in self.monuments:
-                    if choix3==monument:
+                    if choix3==monument.nom:
                         monument1=monument
                         break
                 if monument1!=False:
@@ -110,13 +110,15 @@ class Joueur(Entite):
             cpt = 0
             for monument in self.monuments:
                 if nom == monument.nom:
-                    if self.argent >= monument.prix:
+                    if self.argent >= monument.prix :
                         monument.est_construit = True
                         self.payer(banque, monument.prix)
                         print(f"Vous avez construit le monument : {nom}")
                         print(f"\nVous avez maintenant {self.argent}$ \n")
                         continuer = False
                         break
+                    elif monument.est_construit == False:
+                        print("Le monument est déjà construit")
                     else:
                         print("Vous n'avez pas assez d'argent")
                         break
@@ -137,8 +139,8 @@ class Joueur(Entite):
             while True:
                 choix5 =  input("Entrez le choix du bâtiment (nom de la carte) : ")
                 bat1=False
-                for bat in reserve: #### PB : si la carte n'est plus dispo dans la réserve, que faire ?
-                    if choix5==bat:
+                for bat in reserve.cartes: 
+                    if choix5==bat[0].nom:
                         bat1=bat
                         break
                 if bat1!=False:

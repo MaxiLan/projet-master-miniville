@@ -73,17 +73,18 @@ class RobotRandom(Entite):
         permis_construire = True
         k=random.randint(0,1)
         if k==0:
-            permis_construire=False
             m=[]
             for i in range (len(self.monuments)):
-                if self.argent >= self.monuments[i].prix:
+                if self.argent >= self.monuments[i].prix and not self.monuments[i].est_construit:
                     m.append(self.monuments[i])
-            p=random.randint(0,len(m))
-            mon=m[p]
-            mon.est_construit = True
-            self.payer(banque, mon.prix)
-            print(f"Vous avez construit le monument : {mon.nom}")
-            print(f"\nVous avez maintenant {self.argent}$ \n")
+            if len(m)!=0:
+                permis_construire=False
+                p=random.randint(0,len(m)-1)
+                mon=m[p]
+                mon.est_construit = True
+                self.payer(banque, mon.prix)
+                print(f"Vous avez construit le monument : {mon.nom}")
+                print(f"\nVous avez maintenant {self.argent}$ \n")
             
 
         if permis_construire:
@@ -92,7 +93,7 @@ class RobotRandom(Entite):
         if permis_construire and l==0:
             permis_construire=False
             m=[]
-            m1=[]
+            
             for i in range (len(reserve.cartes)):
                 if reserve.cartes[i][1] >0:
                     if self.argent>=reserve.cartes[i][0].prix:
