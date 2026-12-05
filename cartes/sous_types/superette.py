@@ -12,12 +12,12 @@ class Superette(Brioche):
             if monument.nom == "Centre commercial" and monument.est_construit:
                 res = banque.payer(joueur_p, 4)
                 print(
-                    f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {res}"
+                    f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {res}$"
                 )
             else:
                 res = banque.payer(joueur_p, 3)
                 print(
-                    f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {res}"
+                    f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {res}$"
                 )
             break
 

@@ -11,7 +11,7 @@ class Verger(Ble):
         reset = "\033[0m"
         res = banque.payer(joueur_p, 3)
         print(
-            f"[Joueur {joueur_p.id+1}] {bleu}({self.nom}){reset} La banque vous donne {res}"
+            f"[Joueur {joueur_p.id+1}] {bleu}({self.nom}){reset} La banque vous donne {res}$"
         )
 
     def explication(self) -> str:

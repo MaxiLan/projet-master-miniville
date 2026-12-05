@@ -9,11 +9,11 @@ class Fromagerie(Usine):
         reset = "\033[0m"
         vert = "\033[32m"
         s = 0
-        for carte in joueur_p.liste_cartes:
+        for carte in joueur_p.cartes:
             if carte.type == "Vache":
                 s += banque.payer(joueur_p, 3)
         print(
-            f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {s}"
+            f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {s}$"
         )
 
     def explication(self) -> str:

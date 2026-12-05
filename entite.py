@@ -113,3 +113,8 @@ class Entite(ABC):
     @abstractmethod
     def tour(self, banque, reserve, joueurs_restants):
         pass
+
+    @abstractmethod
+    def type(self) -> str:
+        """Renvoie la classe de l'objet sous forme de str"""
+        pass

@@ -19,7 +19,7 @@ class Marche_de_fruits_et_legumes(Tomate):
                 s += 2
         res = banque.payer(joueur_p, s)
         print(
-            f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {res}"
+            f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {res}$"
         )
 
     def explication(self) -> str:

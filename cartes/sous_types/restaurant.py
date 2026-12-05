@@ -12,15 +12,15 @@ class Restaurant(Tasse):
             if monument.nom == "Centre commercial" and monument.est_construit:
                 res = joueur_t.payer(joueur_p, 3)
                 print(
-                    f"[Joueur {joueur_p.id+1}] {rouge}({self.nom}){reset} Le joueur {joueur_t.id+1} vous donne {res}"
+                    f"{rouge}({self.nom}){reset} Vous donnez {res}$ au joueur {joueur_p.id+1}"
                 )
+                break
             else:
                 res = joueur_t.payer(joueur_p, 2)
                 print(
-                    f"[Joueur {joueur_p.id+1}] {rouge}({self.nom}){reset} Le joueur {joueur_t.id+1} vous donne {res}"
+                    f"{rouge}({self.nom}){reset} Vous donnez {res}$ au joueur {joueur_p.id+1}"
                 )
-
-            break
+                break
 
     def explication(self) -> str:
         return "Recevez 2 pièces du joueur qui a lancé les dés"

@@ -9,7 +9,7 @@ class Fabrique_de_meubles(Usine):
         reset = "\033[0m"
         vert = "\033[32m"
         s = 0
-        for carte in joueur_p.liste_cartes:
+        for carte in joueur_p.cartes:
             if carte.type == "Roue":
                 s += banque.payer(joueur_p, 3)
         print(
