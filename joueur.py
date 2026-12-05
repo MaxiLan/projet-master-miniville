@@ -184,18 +184,18 @@ class Joueur(Entite):
     @staticmethod
     def test_non_regression_joueur() :
         print("======================================== Test sur lancer ========================================")
-        #TEST SUR MEHTODE LANCER
+        #TEST SUR METHODE LANCER
         random.seed(9)
         joueur=Joueur(0)
 
-        #test lancer 1 dé (sans Gare)
+        '''Scénario 1 : lancer 1 dé (sans Gare)'''
         with patch("builtins.input", return_value="y"):
             de, double = joueur.lancer()
         
         assert 0 < de < 7
         assert double is False
 
-        #test lancer 2 dés (avec Gare)
+        '''Scénario 2 : lancer 2 dés (avec Gare)'''
         joueur.monuments = [Gare()]
         joueur.monuments[0].est_construit = True
 
@@ -206,7 +206,7 @@ class Joueur(Entite):
         assert 1 < de < 13
         assert isinstance(double, bool) #pas forcément un double, dépend de la seed
 
-        #test lancer 1 dé (avec Gare)
+        '''Scénario 3 : lancer 1 dé (avec Gare)'''
         # contourner utilisation de input
         with patch("builtins.input", return_value="n"):
             de, double = joueur.lancer()
@@ -244,11 +244,6 @@ class Joueur(Entite):
 
         '''Scénario 2 : non relance de dés (Tour Radio) (à observer dans le terminal) / 
         achat du batiment Ferme'''
-        random.seed(9) 
-        banque=Banque()
-        reserve=Reserve()
-        adversaire=Joueur(1)
-        
         joueur.monuments=[Tour_radio()]
         joueur.monuments[0].est_construit = True
         joueur.cartes=[]
@@ -274,6 +269,29 @@ class Joueur(Entite):
         assert banque.argent == b + 1
         assert isinstance(joueur.cartes[0],Ferme) #ajout aux cartes et ajout qui est bien une ferme
         assert qte_avant_tour-1 == y[1] #Savoir si qte de cartes ferme est réduite dans réserve après achat
+
+        '''Scénario 3 : non relance de dés (pas Tour Radio) / 
+        activation des cartes du joueur courant et du joueur restant / aucun achat'''
+        random.seed(9) 
+        banque=Banque()
+        reserve=Reserve()
+        adversaire=Joueur(1)
+        
+        joueur.monuments=[Gare()]
+        joueur.cartes=[Boulangerie()]
+        adversaire.cartes=[Ferme()]
+
+        a=joueur.argent
+        b=adversaire.argent
+
+        with (
+        patch("random.randint", side_effect=[2]),
+        patch("builtins.input", side_effect=["n", "n"]),
+                ):
+            double = joueur.tour(banque, reserve, [adversaire])
+        
+        assert joueur.argent == a + 1          
+        assert adversaire.argent == b + 1  
 
 
         print("Tous les tests sont passés ✓")
