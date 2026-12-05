@@ -34,15 +34,30 @@ class Jeu:
         print("Une nouvelle partie commence...")
         time.sleep(1)
 
-        nb_joueurs = 0
-        while nb_joueurs > 4 or nb_joueurs < 2:
-            nb_joueurs = int(input("Nombre de joueurs (entre 2 et 4): "))
+        while True:
+            try:
+                nb_joueurs = int(input("Nombre de joueurs (entre 2 et 4): "))
+            except ValueError:
+                print("Veuillez entrer un nombre entier valide.")
+                continue
 
-        nb_robots = -1
-        while nb_robots < 0 or nb_robots > nb_joueurs - 1:
-            nb_robots = nb_joueurs - int(
-                input("Nombre de vrais personnes (hors bot) : ")
-            )
+            if 2 <= nb_joueurs <= 4:
+                break
+
+            print("Veuillez entrer un nombre entre 2 et 4.")
+
+        while True:
+            try:
+                nb_personnes = int(input("Nombre de vraies personnes (hors bot) : "))
+            except ValueError:
+                print("Veuillez entrer un nombre entier valide.")
+                continue
+
+            if 1 <= nb_personnes <= nb_joueurs:
+                nb_robots = nb_joueurs - nb_personnes
+                break
+
+            print(f"Veuillez entrer un nombre entre 1 et {nb_joueurs}.")
 
         print(
             f"\nLa partie sera donc composée de {nb_joueurs-nb_robots} joueur.euse(s) (vous) et de {nb_robots} robot(s)"
@@ -53,16 +68,18 @@ class Jeu:
         time.sleep(1)
 
         # id du joueur dont c'est le tour
-        self._joueur_courant = -1
-        while self._joueur_courant < 0 or self._joueur_courant > nb_joueurs - 1:
-            self._joueur_courant = (
-                int(
-                    input(
-                        "Quel joueur.euse a visité un parc d'attractions le plus récemment (numéro du joueur) : "
-                    )
-                )
-                - 1
-            )
+        while True:
+            try:
+                self._joueur_courant =int(input("Quel joueur.euse a visité un parc d'attractions le plus récemment (numéro du joueur) : "))
+            except ValueError:
+                print("Veuillez entrer un nombre entier valide.")
+                continue
+
+            if self._joueur_courant >= 1 and self._joueur_courant <= nb_joueurs:
+               break
+
+            print(f"Veuillez entrer un nombre entre 1 et {nb_joueurs}.")
+        self._joueur_courant=self._joueur_courant-1
 
         self._banque = Banque()
         self._reserve = Reserve()
