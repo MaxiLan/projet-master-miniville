@@ -200,7 +200,9 @@ class Jeu:
 
 
         #Scénario 2 : même configuration que le premier scénario, avec tous les monuments construits 
-        #sauf le centre commercial (éviter de finir), avec le joueur 3, qui rejoue. PAS FINI
+        #sauf le centre commercial (éviter de finir), avec le joueur 1 (joueur réel), qui rejoue. PAS FINI
+        jeu._joueur_courant=0
+
         for k in jeu._joueurs:
             if k.id==jeu._joueur_courant:
                 z=k
@@ -209,15 +211,14 @@ class Jeu:
             if i!=1:
                 z.monuments[i].est_construit = True
 
-        with (patch("builtins.input", side_effect=["y", "n", "n", "n", "n", "[Entrée]" ]),):
-              #patch("random.randint", side_effect=[4, 4]),
-              #patch("builtins.input", side_effect=["y", "n", "n", "n", "n" "[Entrée]" ])): #double fixé
+        with (patch("builtins.input",side_effect=["y", "n", "n", "n", "y", "n", "n", "n","[Entrée]"]),
+            patch("random.randint", side_effect=[4, 4, 4, 1])): #double fixé
             jeu.jouer()
         
-        assert jeu._joueur_courant == 0
+        assert jeu._joueur_courant == 1
         assert jeu.est_fini is False
 
-        #Scénario 3 : même configuration que au-dessus, avec le joueur 1 qui a tous les monuments : fin du jeu
+        #Scénario 3 : même configuration que au-dessus, avec le joueur 2 qui a tous les monuments : fin du jeu
         avant = jeu._joueur_courant
         for k in jeu._joueurs:
             if k.id==jeu._joueur_courant:
@@ -229,6 +230,6 @@ class Jeu:
         with patch("builtins.input", side_effect=["y", "n", "y", "Parc d'attractions", "[Entrée]" ]):
             jeu.jouer()
         
-        assert jeu._joueur_courant == 1
+        assert jeu._joueur_courant == 2
         assert jeu.est_fini is True
         print("Tous les tests sont passés ✓")
