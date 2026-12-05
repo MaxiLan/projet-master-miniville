@@ -58,6 +58,7 @@ class Joueur(Entite):
             print(f"Le résultat est {de}")
 
         return de, double
+    
 
     def tour(self, banque, reserve, joueurs_restants):
         """Réalise un tour du joueur"""
