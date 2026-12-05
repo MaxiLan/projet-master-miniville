@@ -1,4 +1,5 @@
 import time
+from unittest.mock import patch
 
 from banque import Banque
 from cartes.sous_types.boulangerie import Boulangerie
@@ -33,14 +34,6 @@ class Jeu:
         print("Une nouvelle partie commence...")
         time.sleep(1)
 
-        """
-        Le nombre de joueurs est indiqué.
-        
-        Raises
-        ------
-        ValueError
-        Si 'nb_joueur' n'est pas un nombre entier.
-        """
         while True:
             try:
                 nb_joueurs = int(input("Nombre de joueurs (entre 2 et 4): "))
@@ -53,14 +46,7 @@ class Jeu:
         
             print("Veuillez entrer un nombre entre 2 et 4.")
 
-        """
-        Le nombre de joueurs réels est indiqué.
-            
-        Raises
-        ------
-        ValueError
-        Si 'nb_personnes' n'est pas un nombre entier.
-        """
+    
         while True:
             try:
                 nb_personnes = int(input("Nombre de vraies personnes (hors bot) : "))
@@ -83,14 +69,7 @@ class Jeu:
         time.sleep(1)
 
         # id du joueur dont c'est le tour
-        """
-        Le joueur commençant la partie est indiqué.
-                    
-        Raises
-        ------
-        ValueError
-        Si 'self._joueur_courant' n'est pas un nombre entier.
-        """
+    
         while True:
             try:
                 self._joueur_courant =int(input("Quel joueur.euse a visité un parc d'attractions le plus récemment (numéro du joueur) : "))
@@ -107,10 +86,11 @@ class Jeu:
         self._banque = Banque()
         self._reserve = Reserve()
         self._nb_joueurs = nb_joueurs
+        self._nb_personnes = nb_personnes
         self._joueurs = []
         self._est_fini = False
 
-        for i in range(nb_joueurs):
+        for i in range(nb_personnes):
             joueur = Joueur(i)
 
             # argent de départ
@@ -184,3 +164,71 @@ class Jeu:
         if self._est_fini:
             print(f"Le joueur {self._joueur_courant+1} a gagné !")
         self._joueur_courant = (self._joueur_courant + 1) % self._nb_joueurs
+
+    @staticmethod
+    def test_non_regression_jeu() :
+        print("======================================== Test sur __init__ ========================================")
+        #Scénario 1 : 3 joueurs dont 2 personnes réelles, Joueur 2 (indice réel, équivalent à 1 en python) commence
+        with patch("builtins.input",  side_effect=["3", "2", "2" ]):
+            jeu=Jeu()
+        
+        assert jeu._nb_joueurs == 3
+        assert jeu._nb_personnes == 2
+        assert jeu._joueur_courant == 1
+        assert len(jeu._joueurs) == 3
+        assert isinstance(jeu._joueurs[0], Joueur)
+        assert isinstance(jeu._joueurs[2], RobotRandom)
+        assert jeu._joueurs[0].argent == 3
+        assert jeu._joueurs[2].argent == 3
+        assert isinstance(jeu._joueurs[0].cartes[0], Champs_de_ble)
+        assert isinstance(jeu._joueurs[0].monuments[0], Gare)
+        assert isinstance(jeu._joueurs[2].cartes[0], Champs_de_ble)
+        assert isinstance(jeu._joueurs[2].monuments[0], Gare)
+        assert jeu._banque.argent == 171 - 9
+        assert jeu.est_fini is False
+
+        print("======================================== Test sur jouer ========================================")
+        #Scénario 1 : même configuration que au-dessus, passage au joueur suivant (3) à la fin du tour
+        avant = jeu._joueur_courant
+
+        with patch("builtins.input",  side_effect=["n", "n", "[Entrée]" ]):
+            jeu.jouer()
+        
+        assert jeu._joueur_courant == (avant + 1)% jeu._nb_joueurs #à la fin, on passe au joueur suivant
+        assert jeu._joueur_courant == 2
+        assert jeu.est_fini is False
+
+
+        #Scénario 2 : même configuration que le premier scénario, avec tous les monuments construits 
+        #sauf le centre commercial (éviter de finir), avec le joueur 3, qui rejoue. PAS FINI
+        for k in jeu._joueurs:
+            if k.id==jeu._joueur_courant:
+                z=k
+
+        for i in range (len(z.monuments)):
+            if i!=1:
+                z.monuments[i].est_construit = True
+
+        with (patch("builtins.input", side_effect=["y", "n", "n", "n", "n", "[Entrée]" ]),):
+              #patch("random.randint", side_effect=[4, 4]),
+              #patch("builtins.input", side_effect=["y", "n", "n", "n", "n" "[Entrée]" ])): #double fixé
+            jeu.jouer()
+        
+        assert jeu._joueur_courant == 0
+        assert jeu.est_fini is False
+
+        #Scénario 3 : même configuration que au-dessus, avec le joueur 1 qui a tous les monuments : fin du jeu
+        avant = jeu._joueur_courant
+        for k in jeu._joueurs:
+            if k.id==jeu._joueur_courant:
+                z=k
+        for i in range (len(z.monuments)-1):
+            z.monuments[i].est_construit = True
+        z.recevoir(13)
+        
+        with patch("builtins.input", side_effect=["y", "n", "y", "Parc d'attractions", "[Entrée]" ]):
+            jeu.jouer()
+        
+        assert jeu._joueur_courant == 1
+        assert jeu.est_fini is True
+        print("Tous les tests sont passés ✓")
