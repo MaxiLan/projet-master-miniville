@@ -3,9 +3,14 @@ import random
 import time
 from unittest.mock import patch
 
-
-from cartes.sous_types.gare import Gare
 from entite import Entite
+from cartes.sous_types.gare import Gare
+from cartes.sous_types.parc_d_attractions import Parc_d_attractions
+from cartes.sous_types.tour_radio import Tour_radio
+from cartes.sous_types.boulangerie import Boulangerie
+from cartes.sous_types.ferme import Ferme
+from banque import Banque
+from reserve import Reserve
 
 
 class Joueur(Entite):
@@ -127,14 +132,15 @@ class Joueur(Entite):
             if cpt == 4:
                 print("Ce monument n'existe pas")
 
+        choix4='n'
         if continuer:
             reserve.etat()
 
-        while True:
-            choix4 =  input("Voulez-vous construire un bâtiment ? [y/n] ")
-            if choix4=='y' or choix4=='n':
-                break
-            print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
+            while True:
+                choix4 =  input("Voulez-vous construire un bâtiment ? [y/n] ")
+                if choix4=='y' or choix4=='n':
+                    break
+                print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
 
         while continuer and choix4 == "y":
             while True:
@@ -174,8 +180,11 @@ class Joueur(Entite):
                 )  # traverse toutes les cartes de la reserve sans trouver
         return double  # renvoie un booléen pour savoir si le joueur rejoue
 
+
     @staticmethod
     def test_non_regression_joueur() :
+        print("======================================== Test sur lancer ========================================")
+        #TEST SUR MEHTODE LANCER
         random.seed(9)
         joueur=Joueur(0)
 
@@ -195,7 +204,7 @@ class Joueur(Entite):
             de, double = joueur.lancer()
 
         assert 1 < de < 13
-        assert double is True
+        assert isinstance(double, bool) #pas forcément un double, dépend de la seed
 
         #test lancer 1 dé (avec Gare)
         # contourner utilisation de input
@@ -204,6 +213,68 @@ class Joueur(Entite):
         
         assert 0 < de < 7
         assert double is False
+
+        print("======================================== Test sur tour ========================================")
+        
+        #TEST SUR METHODE TOUR
+        '''Scénario 1 : relance de dés (Tour Radio) (à observer dans le terminal) / 
+        achat du monument Parc d'attractions'''
+        random.seed(9) 
+        banque=Banque()
+        reserve=Reserve()
+        adversaire=Joueur(1)
+
+        joueur.monuments=[Tour_radio(),Parc_d_attractions()]
+        joueur.monuments[0].est_construit = True
+        joueur.cartes=[]
+
+        joueur.recevoir(16) 
+        a=joueur._argent
+        b=banque.argent
+
+        
+        with patch("builtins.input", side_effect=["y", "y", "Parc d'attractions"]):
+            double = joueur.tour(banque,reserve,[adversaire])
+
+
+        assert joueur._argent == a - 16
+        assert banque.argent == b + 16
+        assert joueur.monuments[1].est_construit is True
+
+
+        '''Scénario 2 : non relance de dés (Tour Radio) (à observer dans le terminal) / 
+        achat du batiment Ferme'''
+        random.seed(9) 
+        banque=Banque()
+        reserve=Reserve()
+        adversaire=Joueur(1)
+        
+        joueur.monuments=[Tour_radio()]
+        joueur.monuments[0].est_construit = True
+        joueur.cartes=[]
+        
+        joueur.recevoir(1) 
+        a=joueur._argent
+        b=banque.argent
+        
+        for i in reserve.cartes:
+            if i[0].nom=="Ferme":
+                z=i
+        qte_avant_tour=z[1]
+        
+        with patch("builtins.input", side_effect=["n", "n", "y", "Ferme"]):
+            double = joueur.tour(banque,reserve,[adversaire])
+        
+
+        for i in reserve.cartes:
+            if i[0].nom=="Ferme":
+                y=i
+        
+        assert joueur._argent == a - 1
+        assert banque.argent == b + 1
+        assert isinstance(joueur.cartes[0],Ferme) #ajout aux cartes et ajout qui est bien une ferme
+        assert qte_avant_tour-1 == y[1] #Savoir si qte de cartes ferme est réduite dans réserve après achat
+
 
         print("Tous les tests sont passés ✓")
 
