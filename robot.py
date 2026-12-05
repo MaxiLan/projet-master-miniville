@@ -53,57 +53,58 @@ class RobotRandom(Entite):
         # la tour radio permet de relancer les dés
         for monument in self.monuments:
             if monument.nom == "Tour radio" and monument.est_construit:
-                p=random.randint(0,1)
-                if p==0:
+                p = random.randint(0, 1)
+                if p == 0:
                     de = self.lancer()
                     break
 
         # active les effets des cartes du joueur
         for carte in self.cartes:
-            if de in carte.numeros and carte.couleur!= "Rouge":
+            if de in carte.numeros and carte.couleur != "Rouge":
                 carte.effet(self, self, joueurs_restants, banque, reserve)
 
         # regarder chez les autres joueurs si l'effet est activable
         for j in joueurs_restants:
             for carte in j.cartes:
-                if de in carte.numeros and (carte.couleur=="Bleu" or carte.couleur=="Rouge"):
+                if de in carte.numeros and (
+                    carte.couleur == "Bleu" or carte.couleur == "Rouge"
+                ):
                     carte.effet(self, j, joueurs_restants, banque, reserve)
 
         print(f"\nVous avez maintenant {self.argent}$ \n")
 
         # choix des monuments/cartes
         permis_construire = True
-        k=random.randint(0,1)
-        if k==0:
-            permis_construire=False
-            m=[]
-            for i in range (len(self.monuments)):
+        k = random.randint(0, 1)
+        if k == 0:
+            permis_construire = False
+            m = []
+            for i in range(len(self.monuments)):
                 if self.argent >= self.monuments[i].prix:
                     m.append(self.monuments[i])
-            p=random.randint(0,len(m))
-            mon=m[p]
+            p = random.randint(0, len(m))
+            mon = m[p]
             mon.est_construit = True
             self.payer(banque, mon.prix)
             print(f"Vous avez construit le monument : {mon.nom}")
             print(f"\nVous avez maintenant {self.argent}$ \n")
-            
 
         if permis_construire:
             reserve.etat()
-        l=random.randint(0,1)
-        if permis_construire and l==0:
-            permis_construire=False
-            m=[]
-            m1=[]
-            for i in range (len(reserve.cartes)):
-                if reserve.cartes[i][1] >0:
-                    if self.argent>=reserve.cartes[i][0].prix:
-                        m.append(reserve_cartes[i][0])
-            p=random.randint(0,len(m))
-            bat=m[p]
+        l = random.randint(0, 1)
+        if permis_construire and l == 0:
+            permis_construire = False
+            m = []
+            m1 = []
+            for i in range(len(reserve.cartes)):
+                if reserve.cartes[i][1] > 0:
+                    if self.argent >= reserve.cartes[i][0].prix:
+                        m.append(reserve.cartes[i][0])
+            p = random.randint(0, len(m))
+            bat = m[p]
             self.payer(banque, bat.prix)
-            for j in range (len(reserve.cartes)):
-                if bat.nom==reserve.cartes[i][0].nom:
+            for j in range(len(reserve.cartes)):
+                if bat.nom == reserve.cartes[i][0].nom:
                     reserve.cartes[i][1] -= 1
             # on ajoute une copie de la carte au joueur
             self.ajouter_carte(copy.deepcopy(bat))

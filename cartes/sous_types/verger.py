@@ -6,7 +6,7 @@ class Verger(Ble):
         super().__init__("Verger", 3, [10], "img/verger.png")
         self._activable = True
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         bleu = "\033[34m"
         reset = "\033[0m"
         res = banque.payer(joueur_p, 3)

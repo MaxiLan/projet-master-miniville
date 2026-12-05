@@ -9,7 +9,17 @@ class Joueur(Entite):
     def __init__(self, id: int):
         super().__init__(id)
 
-    def lancer(self):
+    def lancer(self) -> tuple[int, bool]:
+        """Lance un ou deux dés selon l'état du joueur
+
+        Returns
+        -------
+        q : int
+            Valeur du dé ou somme des deux dés lancés.
+        double : bool
+            Booléan étant vrai s'il y a deux dés et qu'ils ont la même valeur, faux sinon.
+
+        """
         de = 0
         nb_des = 1
         double = False
@@ -23,6 +33,7 @@ class Joueur(Entite):
                 input("(Gare) Vous avez 2 dés. Voulez-vous lancer les deux ? [y/n] ")
                 == "y"
             ):
+                input("> Lancer les 2 dés [Entrée]  <")
                 print("Vous lancez 2 dés...")
                 time.sleep(1)
                 de1 = random.randint(1, 6)
@@ -31,18 +42,23 @@ class Joueur(Entite):
                 print(f"Le deuxième lancer donne {de2}")
                 de = de1 + de2
                 print(f"Le total est donc {de}")
+                time.sleep(0.5)
                 if de1 == de2:
                     double = True
             else:
+                input("> Lancer le dé [Entrée]  <")
                 print("Vous lancez un dé...")
                 time.sleep(1)
                 de = random.randint(1, 6)
                 print(f"Le résultat est {de}")
+                time.sleep(0.5)
         else:
+            input("> Lancer le dé [Entrée]  <")
             print("Vous lancez un dé...")
             time.sleep(1)
             de = random.randint(1, 6)
             print(f"Le résultat est {de}")
+            time.sleep(0.5)
 
         return de, double
 
@@ -137,7 +153,7 @@ class Joueur(Entite):
 
     def dessine(self, screen):  # NON FONCTIONNEL
         """Dessine ce qui est necéssaire pour le tour du joueur"""
-
+        pass
         """
         print("dessine....")
         screen.fill("white")

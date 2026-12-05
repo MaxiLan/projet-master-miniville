@@ -5,11 +5,11 @@ class Stade(Special):
     def __init__(self):
         super().__init__("Stade", 6, [6], "img/stade.png")
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         reset = "\033[0m"
         violet = "\033[95m"
         res = 0
-        for joueur in liste_joueurs:
+        for joueur in joueurs_restants:
             res += joueur.payer(joueur_p, 2)
         print(
             f"{violet}({self.nom}){reset} Les autres joueurs vous donnent au total {res}$"

@@ -5,7 +5,7 @@ class Boulangerie(Brioche):
     def __init__(self):
         super().__init__("Boulangerie", 1, [2, 3], "img/boulangerie.png")
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         reset = "\033[0m"
         vert = "\033[32m"
         for monument in joueur_p.monuments:

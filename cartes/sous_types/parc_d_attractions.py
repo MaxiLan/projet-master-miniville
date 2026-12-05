@@ -5,7 +5,7 @@ class Parc_d_attractions(Monument):
     def __init__(self):
         super().__init__("Parc d'attractions", 16, "img/parc_d_attractions.png")
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         pass
 
     def explication(self) -> str:

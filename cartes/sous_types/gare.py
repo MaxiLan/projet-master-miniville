@@ -5,7 +5,7 @@ class Gare(Monument):
     def __init__(self):
         super().__init__("Gare", 4, "img/gare.png")
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         pass
 
     def explication(self) -> str:

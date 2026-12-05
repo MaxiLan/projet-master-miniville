@@ -56,6 +56,3 @@ class Reserve:
             if carte[0].couleur == "Rouge":
                 s += f"- [{carte[1]}] {rouge}{carte[0].nom}{reset} ({nums}) {carte[0].prix}$ : {carte[0].explication()}; \n"
         print(s)
-
-    def dessine(self):
-        pass

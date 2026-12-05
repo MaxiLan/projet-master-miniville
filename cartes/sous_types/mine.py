@@ -6,7 +6,7 @@ class Mine(Roue):
         super().__init__("Mine", 6, [9], "img/mine.png")
         self._activable = True
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         reset = "\033[0m"
         bleu = "\033[34m"
         res = banque.payer(joueur_p, 5)

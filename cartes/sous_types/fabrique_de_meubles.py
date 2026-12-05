@@ -5,7 +5,7 @@ class Fabrique_de_meubles(Usine):
     def __init__(self):
         super().__init__("Fabrique de meubles", 3, [8], "img/fabrique_de_meubles.png")
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         reset = "\033[0m"
         vert = "\033[32m"
         s = 0

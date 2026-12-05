@@ -19,6 +19,7 @@ from cartes.sous_types.stade import Stade
 from cartes.sous_types.superette import Superette
 from cartes.sous_types.tour_radio import Tour_radio
 from cartes.sous_types.verger import Verger
+from cartes.sous_types.cafe import Cafe
 from joueur import Joueur
 from reserve import Reserve
 from robot import RobotRandom
@@ -47,7 +48,7 @@ class Jeu:
             f"\nLa partie sera donc composée de {nb_joueurs-nb_robots} joueur.euse(s) (vous) et de {nb_robots} robot(s)"
         )
         print(
-            f"Les numéros de 1 à {nb_joueurs-nb_robots} vous sont attribués, choisissez votre numéro..."
+            f"Les numéros de 1 à {nb_joueurs-nb_robots} vous sont attribués, choisissez entre vous vos numéros..."
         )
         time.sleep(1)
 
@@ -94,6 +95,7 @@ class Jeu:
                 Fromagerie(),
                 Marche_de_fruits_et_legumes(),
                 Chaine_de_television(),
+                Cafe(),
                 Fabrique_de_meubles(),
                 Foret(),
                 Ferme(),
@@ -126,6 +128,7 @@ class Jeu:
                 Fromagerie(),
                 Marche_de_fruits_et_legumes(),
                 Chaine_de_television(),
+                Cafe(),
                 Fabrique_de_meubles(),
                 Foret(),
                 Ferme(),
@@ -164,7 +167,7 @@ class Jeu:
                     joueur.tour(self._banque, self._reserve, joueurs_restants)
                     break
 
-        input("\n>> Continuer [entrée] <<")
+        input("\n>> Continuer [Entrée] <<")
 
         # fin de la partie si un joueur a construit tous ses monuments
         self._est_fini = all([monument.est_construit for monument in joueur.monuments])

@@ -5,7 +5,7 @@ class Fromagerie(Usine):
     def __init__(self):
         super().__init__("Fromagerie", 5, [7], "img/fromagerie.png")
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         reset = "\033[0m"
         vert = "\033[32m"
         s = 0

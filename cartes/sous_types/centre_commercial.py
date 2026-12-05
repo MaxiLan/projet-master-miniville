@@ -5,7 +5,7 @@ class Centre_commercial(Monument):
     def __init__(self):
         super().__init__("Centre commercial", 10, "img/centre_commercial.png")
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         pass
 
     def explication(self) -> str:

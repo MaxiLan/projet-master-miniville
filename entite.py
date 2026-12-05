@@ -2,6 +2,8 @@ from abc import ABC, abstractmethod
 
 
 class Entite(ABC):
+    """Représente un joueur (robot ou non) et son état courant au cours de la partie."""
+
     def __init__(self, id: int):
         self._id = id
         self.monuments = []
@@ -46,6 +48,11 @@ class Entite(ABC):
         somme : int
             Somme positive d'argent à payer.
 
+        Returns
+        -------
+        int
+            Somme d'argent réellement payé, soit min(argent du joueur, somme).
+
         Raises
         ------
         ValueError
@@ -68,7 +75,7 @@ class Entite(ABC):
         vert = "\033[32m"
         jaune = "\033[33m"
         bleu = "\033[34m"
-        rose = "\033[95m"
+        violet = "\033[95m"
         rouge = "\033[31m"
         reset = "\033[0m"
 
@@ -92,7 +99,9 @@ class Entite(ABC):
             elif carte.couleur == "Vert":
                 s += f"- {vert}{carte.nom}{reset} ({nums}) : {carte.explication()}; \n"
             if carte.couleur == "Violet":
-                s += f"- {rose}{carte.nom}{reset} ({nums}) : {carte.explication()}; \n"
+                s += (
+                    f"- {violet}{carte.nom}{reset} ({nums}) : {carte.explication()}; \n"
+                )
             if carte.couleur == "Rouge":
                 s += f"- {rouge}{carte.nom}{reset} ({nums}) : {carte.explication()}; \n"
         print(f"<Cartes> : \n{s}")

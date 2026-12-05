@@ -5,7 +5,7 @@ class Restaurant(Tasse):
     def __init__(self):
         super().__init__("Restaurant", 3, [9, 10], "img/restaurant.png")
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         reset = "\033[0m"
         rouge = "\033[31m"
         for monument in joueur_p.monuments:

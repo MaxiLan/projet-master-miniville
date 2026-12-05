@@ -39,18 +39,25 @@ class Carte(ABC):
         return self._img
 
     @abstractmethod
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(
+        self,
+        joueur_t: "Entite",
+        joueur_p: "Entite",
+        joueurs_restants: list["Entite"],
+        banque: "Banque",
+        reserve: "Reserve",
+    ):
         """
         Execute l'effet de la carte.
 
         Parameters
         ----------
-        joueur_t : Joueur
+        joueur_t : Entite
             Joueur dont c'est le tour.
-        joueur_p : Joueur
+        joueur_p : Entite
             Joueur qui possède la carte.
-        liste_joueurs: [Joueur]
-            Liste des joueurs de la partie, sans le joueur qui joue.
+        joueurs_restants : list[Entite]
+            Liste des joueurs de la partie, sans le joueur qui joue (joueur_t).
         banque : Banque
             Banque de la partie
         reserve : Reserve

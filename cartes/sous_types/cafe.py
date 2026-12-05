@@ -6,7 +6,7 @@ class Cafe(Tasse):
         super().__init__("Café", 2, [3], "img/cafe.png")
         self._activable = True
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         reset = "\033[0m"
         rouge = "\033[31m"
         for monument in joueur_p.monuments:

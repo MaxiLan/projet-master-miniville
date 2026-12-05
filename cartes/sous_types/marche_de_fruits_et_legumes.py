@@ -10,7 +10,7 @@ class Marche_de_fruits_et_legumes(Tomate):
             "img/marche_de_fruits_et_legumes.png",
         )
 
-    def effet(self, joueur_t, joueur_p, liste_joueurs, banque, reserve):
+    def effet(self, joueur_t, joueur_p, joueurs_restants, banque, reserve):
         reset = "\033[0m"
         vert = "\033[32m"
         s = 0
