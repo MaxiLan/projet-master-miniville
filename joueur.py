@@ -195,23 +195,21 @@ class Joueur(Entite):
 
         return double  # renvoie un booléen pour savoir si le joueur rejoue
 
+
     @staticmethod
-    def test_non_regression_joueur():
-        print(
-            "======================================== Test sur lancer ========================================"
-        )
-        # TEST SUR METHODE LANCER
+    def test_non_regression_joueur() :
+        print("======================================== Test sur lancer ========================================")
         random.seed(9)
         joueur = Joueur(0)
 
-        """Scénario 1 : lancer 1 dé (sans Gare)"""
+        #Scénario 1 : lancer 1 dé (sans Gare)
         with patch("builtins.input", return_value="y"):
             de, double = joueur.lancer()
 
         assert 0 < de < 7
         assert double is False
 
-        """Scénario 2 : lancer 2 dés (avec Gare)"""
+        #Scénario 2 : lancer 2 dés (avec Gare)
         joueur.monuments = [Gare()]
         joueur.monuments[0].est_construit = True
 
@@ -222,7 +220,7 @@ class Joueur(Entite):
         assert 1 < de < 13
         assert isinstance(double, bool)  # pas forcément un double, dépend de la seed
 
-        """Scénario 3 : lancer 1 dé (avec Gare)"""
+        #Scénario 3 : lancer 1 dé (avec Gare)
         # contourner utilisation de input
         with patch("builtins.input", return_value="n"):
             de, double = joueur.lancer()
@@ -230,17 +228,13 @@ class Joueur(Entite):
         assert 0 < de < 7
         assert double is False
 
-        print(
-            "======================================== Test sur tour ========================================"
-        )
+        print("======================================== Test sur tour ========================================")
 
-        # TEST SUR METHODE TOUR
-        """Scénario 1 : relance de dés (Tour Radio) (à observer dans le terminal) / 
-        achat du monument Parc d'attractions"""
-        random.seed(9)
-        banque = Banque()
-        reserve = Reserve()
-        adversaire = Joueur(1)
+        #Scénario 1 : relance de dés (Tour Radio) (à observer dans le terminal) / achat du monument Parc d'attractions
+        random.seed(9) 
+        banque=Banque()
+        reserve=Reserve()
+        adversaire=Joueur(1)
 
         joueur.monuments = [Tour_radio(), Parc_d_attractions()]
         joueur.monuments[0].est_construit = True
@@ -257,9 +251,9 @@ class Joueur(Entite):
         assert banque.argent == b + 16
         assert joueur.monuments[1].est_construit is True
 
-        """Scénario 2 : non relance de dés (Tour Radio) (à observer dans le terminal) / 
-        achat du batiment Ferme"""
-        joueur.monuments = [Tour_radio()]
+
+        #Scénario 2 : non relance de dés (Tour Radio) (à observer dans le terminal) / achat du batiment Ferme
+        joueur.monuments=[Tour_radio()]
         joueur.monuments[0].est_construit = True
         joueur.cartes = []
 
@@ -288,16 +282,15 @@ class Joueur(Entite):
             qte_avant_tour - 1 == y[1]
         )  # Savoir si qte de cartes ferme est réduite dans réserve après achat
 
-        """Scénario 3 : non relance de dés (pas Tour Radio) / 
-        activation des cartes du joueur courant et du joueur restant / aucun achat"""
-        random.seed(9)
-        banque = Banque()
-        reserve = Reserve()
-        adversaire = Joueur(1)
-
-        joueur.monuments = [Gare()]
-        joueur.cartes = [Boulangerie()]
-        adversaire.cartes = [Ferme()]
+        #Scénario 3 : non relance de dés (pas Tour Radio) / activation des cartes du joueur courant et du joueur restant / aucun achat
+        random.seed(9) 
+        banque=Banque()
+        reserve=Reserve()
+        adversaire=Joueur(1)
+        
+        joueur.monuments=[Gare()]
+        joueur.cartes=[Boulangerie()]
+        adversaire.cartes=[Ferme()]
 
         a = joueur.argent
         b = adversaire.argent
