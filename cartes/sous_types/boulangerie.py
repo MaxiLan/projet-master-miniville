@@ -12,10 +12,10 @@ class Boulangerie(Brioche):
             if monument.nom == "Centre commercial" and monument.est_construit:
                 res = banque.payer(joueur_p, 2)
                 print(f"{vert}({self.nom}){reset} La banque vous donne {res}$")
-            else:
-                res = banque.payer(joueur_p, 1)
-                print(f"{vert}({self.nom}){reset} La banque vous donne {res}$")
-            break
+                return
+
+        res = banque.payer(joueur_p, 1)
+        print(f"{vert}({self.nom}){reset} La banque vous donne {res}$")
 
     def explication(self) -> str:
         return "Recevez 1 pièce de la banque"

@@ -103,10 +103,7 @@ class Jeu:
                 Tour_radio(),
                 Parc_d_attractions(),
             ]
-            joueur.cartes = [
-                Champs_de_ble(),
-                Boulangerie(),
-            ]
+            joueur.cartes = [Champs_de_ble(), Boulangerie()]
             self._joueurs.append(joueur)
 
         for i in range(nb_robots):
@@ -122,10 +119,7 @@ class Jeu:
                 Tour_radio(),
                 Parc_d_attractions(),
             ]
-            joueur.cartes = [
-                Champs_de_ble(),
-                Boulangerie(),
-            ]
+            joueur.cartes = [Champs_de_ble(), Boulangerie()]
             self._joueurs.append(joueur)
 
     @property
