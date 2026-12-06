@@ -273,7 +273,6 @@ class Joueur(Entite):
             if i[0].nom == "Ferme":
                 y = i
 
-        print(f"avant={a}, apres={joueur._argent}, prix_ferme={Ferme().prix}, cartes={joueur.cartes}")
         assert joueur._argent == a - 1
         assert banque.argent == b + 1
         assert isinstance(
@@ -338,3 +337,5 @@ class Joueur(Entite):
 
         pygame.display.flip()
         """
+if __name__ == "__main__":
+    Joueur.test_non_regression_joueur()

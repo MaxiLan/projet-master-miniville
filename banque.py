@@ -119,3 +119,6 @@ class Banque:
         assert q==0 #q est bien l'argent payé
 
         print("Tous les tests sont passés ✓")
+
+if __name__ == "__main__":
+    Banque.test_non_regression_banque()

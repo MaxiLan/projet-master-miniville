@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-
 # import pygame
 
 
@@ -47,6 +46,7 @@ class Carte(ABC):
         banque: "Banque",
         reserve: "Reserve",
     ):
+
         """
         Execute l'effet de la carte.
 

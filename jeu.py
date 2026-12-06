@@ -253,3 +253,6 @@ class Jeu:
 
         assert jeu.est_fini is True
         print("Tous les tests sont passés ✓")
+        
+if __name__ == "__main__":
+    Jeu.test_non_regression_jeu()

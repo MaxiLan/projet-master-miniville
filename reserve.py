@@ -57,6 +57,7 @@ class Reserve:
                 s += f"- [{carte[1]}] {rouge}{carte[0].nom}{reset} ({nums}) {carte[0].prix}$ : {carte[0].explication()}; \n"
         print(s)
 
+    @staticmethod
     def test_non_regression_reserve():
         print("======================================== Test sur __init__ ========================================")
         reserve=Reserve()
@@ -87,7 +88,10 @@ class Reserve:
                 z=carte[1]
 
         reserve.etat()
-        
+
         print(f'Avant achat, il y avait {y} exemplaires de Ferme, et après achat : {z}.') 
 
-        print("Tous les tests Entite sont passés ✓")
+        print("Tous les tests Reserve sont passés ✓")
+
+if __name__ == "__main__":
+    Reserve.test_non_regression_reserve()
