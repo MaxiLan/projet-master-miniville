@@ -62,7 +62,7 @@ class RobotRandom(Entite):
                 carte.effet(self, self, joueurs_restants, banque, reserve)
 
         # regarder chez les autres joueurs si l'effet est activable
-        for j in joueurs_restants:
+        for j in joueurs_restants[::-1]:
             for carte in j.cartes:
                 if de in carte.numeros and (
                     carte.couleur == "Bleu" or carte.couleur == "Rouge"
@@ -91,9 +91,16 @@ class RobotRandom(Entite):
             print(f"\nVous avez maintenant {self.argent}$ \n")
 
         # choix des cartes
+        cartes_speciales = [
+            carte.nom for carte in self.cartes if carte.couleur == "Violet"
+        ]
         achetables = []
         for i in range(len(reserve.cartes)):
-            if self.argent >= reserve.cartes[i][0].prix and reserve.cartes[i][1] > 0:
+            if (
+                self.argent >= reserve.cartes[i][0].prix
+                and reserve.cartes[i][1] > 0
+                and reserve.cartes[i][0].nom not in cartes_speciales
+            ):
                 achetables.append(i)
 
         if not construit_monument and random.randint(0, 1) == 0 and len(achetables) > 0:
