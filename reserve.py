@@ -65,8 +65,29 @@ class Reserve:
         for i in reserve.cartes:
             L.append(i[1])
         
-        assert len(reserve.cartes) == 15
+        assert len(reserve.cartes) == 15 
         assert L==[6,6,6,6,6,6,4,4,4,6,6,6,6,6,6]
 
         print("======================================== Test sur etat ========================================")
+        #Scénario : on enlève un exemplaire de la carte Ferme()
+        #A vérifier dans le terminal
+        reserve=Reserve()
+
+        reserve.etat()
+
+        ferme=Ferme()
+        nom=ferme.nom
+
+        y=None
+        z=None
+        for carte in reserve.cartes:
+            if nom == carte[0].nom:
+                y=carte[1]
+                carte[1] -= 1
+                z=carte[1]
+
+        reserve.etat()
+        
+        print(f'Avant achat, il y avait {y} exemplaires de Ferme, et après achat : {z}.') 
+
         print("Tous les tests Entite sont passés ✓")

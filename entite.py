@@ -289,6 +289,8 @@ class Entite(ABC):
         #Test à vérifier dans le terminal
         entite1=cls(1)
 
+        entite1.etat()
+
         entite1.recevoir(6)
 
         ferme=Ferme()
@@ -299,6 +301,6 @@ class Entite(ABC):
         entite1.monuments[0].est_construit=True
 
         entite1.etat()
-        print('Entité possède 6 (argent), Gare (monuments construits), Ferme (cartes)')
+        print('Avant, Entité possède 0 (argent), Aucun (monuments construits), Aucune (cartes) et Après, Entité possède 6 (argent), Gare (monuments construits), Ferme (cartes).')
 
         print("Tous les tests Entite sont passés ✓")
