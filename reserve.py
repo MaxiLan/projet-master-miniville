@@ -16,7 +16,7 @@ from cartes.sous_types.verger import Verger
 
 
 class Reserve:
-    def __init__(self):
+    def __init__(self, nb_joueurs: int):
         # effectif de chaque carte dans la pioche/réserve
         self.cartes = [
             [Champs_de_ble(), 6],
@@ -25,9 +25,9 @@ class Reserve:
             [Cafe(), 6],
             [Superette(), 6],
             [Foret(), 6],
-            [Centre_d_affaires(), 4],
-            [Stade(), 4],
-            [Chaine_de_television(), 4],
+            [Centre_d_affaires(), nb_joueurs],
+            [Stade(), nb_joueurs],
+            [Chaine_de_television(), nb_joueurs],
             [Fromagerie(), 6],
             [Fabrique_de_meubles(), 6],
             [Mine(), 6],
@@ -62,7 +62,7 @@ class Reserve:
         print(
             "======================================== Test sur __init__ ========================================"
         )
-        reserve = Reserve()
+        reserve = Reserve(4)
 
         L = []
         for i in reserve.cartes:
@@ -76,7 +76,7 @@ class Reserve:
         )
         # Scénario : on enlève un exemplaire de la carte Ferme()
         # A vérifier dans le terminal
-        reserve = Reserve()
+        reserve = Reserve(6)
 
         reserve.etat()
 

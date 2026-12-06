@@ -18,7 +18,7 @@ from reserve import Reserve
 
 def test_champs_de_ble():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     carte = Champs_de_ble()
@@ -34,7 +34,7 @@ def test_champs_de_ble():
 
 def test_ferme():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     carte = Ferme()
@@ -50,7 +50,7 @@ def test_ferme():
 
 def test_foret():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     carte = Foret()
@@ -66,7 +66,7 @@ def test_foret():
 
 def test_mine():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     carte = Mine()
@@ -82,7 +82,7 @@ def test_mine():
 
 def test_verger():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     carte = Verger()
@@ -107,7 +107,7 @@ if __name__ == "__main__":
 
 def test_cafe():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     j1.monuments = [Centre_commercial()]
@@ -125,7 +125,7 @@ def test_cafe():
 
 def test_restaurant():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     j1.monuments = [Centre_commercial()]
@@ -149,7 +149,7 @@ if __name__ == "__main__":
 
 def test_fabrique_de_meuble():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     carte = Fabrique_de_meubles()
@@ -168,7 +168,7 @@ def test_fabrique_de_meuble():
 
 def test_boulangerie():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     carte = Boulangerie()
@@ -184,7 +184,7 @@ def test_boulangerie():
 
 def test_superette():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     carte = Superette()
@@ -199,7 +199,7 @@ def test_superette():
 
 def test_fromagerie():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     carte = Fromagerie()
@@ -218,7 +218,7 @@ def test_fromagerie():
 
 def test_marche_fruits_et_legumes():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
     carte = Marche_de_fruits_et_legumes()

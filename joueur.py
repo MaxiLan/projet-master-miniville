@@ -105,7 +105,7 @@ class Joueur(Entite):
                 carte.effet(self, self, joueurs_restants, banque, reserve)
 
         # regarder chez les autres joueurs si l'effet est activable
-        for j in joueurs_restants:
+        for j in joueurs_restants[::-1]:  # transaction dans le sens inverse
             for carte in j.cartes:
                 if de in carte.numeros and (
                     carte.couleur == "Bleu" or carte.couleur == "Rouge"
@@ -166,21 +166,28 @@ class Joueur(Entite):
                 print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
 
             if choix_batiment == "y":
+                cartes_speciales = [
+                    carte.nom for carte in self.cartes if carte.couleur == "Violet"
+                ]
                 nom = input("Entrez le choix du bâtiment (nom de la carte) : ")
                 cpt = 0
                 for carte in reserve.cartes:
                     if nom == carte[0].nom:
                         if self.argent >= carte[0].prix:
                             if carte[1] > 0:
-                                self.payer(banque, carte[0].prix)
-                                carte[1] -= 1
-                                # on ajoute une copie de la carte au joueur
-                                self.ajouter_carte(copy.deepcopy(carte[0]))
-                                print(f"Vous avez acheté le bâtiment : {nom}")
-                                time.sleep(0.5)
-                                print(f"\nVous avez maintenant {self.argent}$ \n")
-                                continuer = False
-                                break
+                                if carte[0].nom not in cartes_speciales:
+                                    self.payer(banque, carte[0].prix)
+                                    carte[1] -= 1
+                                    # on ajoute une copie de la carte au joueur
+                                    self.ajouter_carte(copy.deepcopy(carte[0]))
+                                    print(f"Vous avez acheté le bâtiment : {nom}")
+                                    time.sleep(0.5)
+                                    print(f"\nVous avez maintenant {self.argent}$ \n")
+                                    continuer = False
+                                    break
+                                else:
+                                    print("Vous avez déjà cette carte spéciale")
+                                    break
                             else:
                                 print("Cette carte est épuisée")
                                 break
@@ -238,7 +245,7 @@ class Joueur(Entite):
         # Scénario 1 : relance de dés (Tour Radio) (à observer dans le terminal) / achat du monument Parc d'attractions
         random.seed(9)
         banque = Banque()
-        reserve = Reserve()
+        reserve = Reserve(2)
         adversaire = Joueur(1)
 
         joueur.monuments = [Tour_radio(), Parc_d_attractions()]
@@ -292,7 +299,7 @@ class Joueur(Entite):
         # Scénario 3 : non relance de dés (pas Tour Radio) / activation des cartes du joueur courant et du joueur restant / aucun achat
         random.seed(9)
         banque = Banque()
-        reserve = Reserve()
+        reserve = Reserve(2)
         adversaire = Joueur(1)
 
         joueur.monuments = [Gare()]
