@@ -1,3 +1,4 @@
+from unittest.mock import patch
 from banque import Banque
 from cartes.sous_types.boulangerie import Boulangerie
 from cartes.sous_types.cafe import Cafe
@@ -12,6 +13,9 @@ from cartes.sous_types.mine import Mine
 from cartes.sous_types.restaurant import Restaurant
 from cartes.sous_types.superette import Superette
 from cartes.sous_types.verger import Verger
+from cartes.sous_types.centre_d_affaires import Centre_d_affaires
+from cartes.sous_types.chaine_de_television import Chaine_de_television
+from cartes.sous_types.stade import Stade
 from joueur import Joueur
 from reserve import Reserve
 
