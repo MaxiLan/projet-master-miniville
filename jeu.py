@@ -202,14 +202,12 @@ class Jeu:
         with patch("builtins.input", side_effect=["[Entrée]", "n", "n", "[Entrée]"]):
             jeu.jouer()
 
-        assert (
-            jeu._joueur_courant == (avant + 1) % jeu._nb_joueurs
-        )  # à la fin, on passe au joueur suivant
+        assert jeu._joueur_courant == (avant + 1) % jeu._nb_joueurs # à la fin, on passe au joueur suivant
         assert jeu._joueur_courant == 2
         assert jeu.est_fini is False
 
         # Scénario 2 : le joueur 1 (joueur réel) possède tous ses monuments construits
-        # sauf le centre commercial (éviter de finir), et rejoue grâce au parc d'attractions.
+        # sauf le centre commercial (éviter de finir), et rejoue grâce au parc d'attractions. 
         jeu._joueur_courant = 0
 
         for k in jeu._joueurs:
@@ -223,19 +221,7 @@ class Jeu:
         with (
             patch(
                 "builtins.input",
-                side_effect=[
-                    "y",
-                    "[Entrée]",
-                    "n",
-                    "n",
-                    "n",
-                    "y",
-                    "[Entrée]",
-                    "n",
-                    "n",
-                    "n",
-                    "[Entrée]",
-                ],
+                side_effect=["y", "[Entrée]", "n", "n", "n", "y", "[Entrée]", "n", "n", "n", "[Entrée]"],
             ),
             patch("random.randint", side_effect=[4, 4, 4, 1]),
         ):  # double fixé
@@ -261,7 +247,6 @@ class Jeu:
 
         assert jeu.est_fini is True
         print("Tous les tests sont passés ✓")
-
-
+        
 if __name__ == "__main__":
     Jeu.test_non_regression_jeu()

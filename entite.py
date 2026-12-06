@@ -142,7 +142,7 @@ class Entite(ABC):
         """Renvoie la classe de l'objet sous forme de str"""
         pass
 
-    @classmethod
+    @classmethod  # methode de test pour une classe abstraite
     def test_non_regression_entite(cls):
         from banque import Banque
         from cartes.sous_types.ferme import Ferme
