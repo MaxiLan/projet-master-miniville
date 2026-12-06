@@ -115,37 +115,39 @@ class Joueur(Entite):
         print(f"\nVous avez maintenant {self.argent}$ \n")
 
         # choix des monuments/cartes
-        while True:
-            choix_monument = input(
-                "Voulez-vous construire un de vos monuments ? [y/n] "
-            )
-            if choix_monument == "y" or choix_monument == "n":
-                break
-            print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
-
         continuer = True
-        while continuer and choix_monument == "y":
-            choix3 = input("Entrez le choix du monument (nom du monument) : ")
-            cpt = 0
-            for monument in self.monuments:
-                if choix3 == monument.nom:
-                    if self.argent >= monument.prix and not monument.est_construit:
-                        monument.est_construit = True
-                        self.payer(banque, monument.prix)
-                        print(f"Vous avez construit le monument : {monument.nom}")
-                        print(f"\nVous avez maintenant {self.argent}$ \n")
-                        continuer = False
-                        break
-                    elif monument.est_construit:
-                        print("Le monument est déjà construit")
-                        break
-                    else:
-                        print("Vous n'avez pas assez d'argent")
-                        break
-                cpt += 1
-            # on a regardé tous les monuments sans trouver
-            if cpt == len(self.monuments):
-                print(f"Veuillez choisir un monument existant.")
+        while continuer:
+            while True:
+                choix_monument = input(
+                    "Voulez-vous construire un de vos monuments ? [y/n] "
+                )
+                if choix_monument == "y" or choix_monument == "n":
+                    break
+                print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
+            if choix_monument == "y":
+                choix3 = input("Entrez le choix du monument (nom du monument) : ")
+                cpt = 0
+                for monument in self.monuments:
+                    if choix3 == monument.nom:
+                        if self.argent >= monument.prix and not monument.est_construit:
+                            monument.est_construit = True
+                            self.payer(banque, monument.prix)
+                            print(f"Vous avez construit le monument : {monument.nom}")
+                            print(f"\nVous avez maintenant {self.argent}$ \n")
+                            continuer = False
+                            break
+                        elif monument.est_construit:
+                            print("Le monument est déjà construit")
+                            break
+                        else:
+                            print("Vous n'avez pas assez d'argent")
+                            break
+                    cpt += 1
+                # on a regardé tous les monuments sans trouver
+                if cpt == len(self.monuments):
+                    print(f"Veuillez choisir un monument existant.")
+            else:
+                break
 
         # si le joueur vient de gagner, on arrête
         if all([monument.est_construit for monument in self.monuments]):
