@@ -107,7 +107,7 @@ class Centre_d_affaires(Special):
                             if joueur_p.cartes[j].nom == carte_a_echanger:
                                 joueur_p.ajouter_carte(choix_joueur.cartes[i])
                                 del choix_joueur.cartes[i]
-                                choix_joueur.ajouter_cartes(joueur_p.cartes[j])
+                                choix_joueur.ajouter_carte(joueur_p.cartes[j])
                                 del joueur_p.cartes[j]
                                 continuer = False
                                 break

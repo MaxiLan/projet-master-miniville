@@ -1,7 +1,11 @@
+from unittest.mock import patch
+
 from banque import Banque
 from cartes.sous_types.boulangerie import Boulangerie
 from cartes.sous_types.cafe import Cafe
 from cartes.sous_types.centre_commercial import Centre_commercial
+from cartes.sous_types.centre_d_affaires import Centre_d_affaires
+from cartes.sous_types.chaine_de_television import Chaine_de_television
 from cartes.sous_types.champs_de_ble import Champs_de_ble
 from cartes.sous_types.fabrique_de_meubles import Fabrique_de_meubles
 from cartes.sous_types.ferme import Ferme
@@ -10,6 +14,7 @@ from cartes.sous_types.fromagerie import Fromagerie
 from cartes.sous_types.marche_de_fruits_et_legumes import Marche_de_fruits_et_legumes
 from cartes.sous_types.mine import Mine
 from cartes.sous_types.restaurant import Restaurant
+from cartes.sous_types.stade import Stade
 from cartes.sous_types.superette import Superette
 from cartes.sous_types.verger import Verger
 from joueur import Joueur
@@ -243,29 +248,31 @@ if __name__ == "__main__":
     test_marche_fruits_et_legumes()
     print("Tous les tests des cartes vertes sont passés ✓")
 
+
 def test_stade():
-    b=Banque()
-    r=Reserve()
-    j=Joueur(0)
-    j1=Joueur(1)
-    j2=Joueur(2)
+    b = Banque()
+    r = Reserve(3)
+    j = Joueur(0)
+    j1 = Joueur(1)
+    j2 = Joueur(2)
     j.recevoir(5)
     j2.recevoir(5)
-    carte=Stade()
-    a=j.argent
-    c=b.argent
-    d=j1.argent
-    e=j2.argent
+    carte = Stade()
+    a = j.argent
+    c = b.argent
+    d = j1.argent
+    e = j2.argent
     j1.ajouter_carte(carte)
-    carte.effet(j1,j1,[j,j2],b,r)
-    assert j.argent==a-2
-    assert j1.argent==d+4
-    assert j2.argent==e-2
-    assert b.argent==c
+    carte.effet(j1, j1, [j, j2], b, r)
+    assert j.argent == a - 2
+    assert j1.argent == d + 4
+    assert j2.argent == e - 2
+    assert b.argent == c
+
 
 def test_chaine_de_television():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
 
@@ -285,7 +292,7 @@ def test_chaine_de_television():
 
 def test_centre_d_affaires():
     b = Banque()
-    r = Reserve()
+    r = Reserve(2)
     j = Joueur(0)
     j1 = Joueur(1)
 
@@ -302,6 +309,7 @@ def test_centre_d_affaires():
 
     assert any(isinstance(c, Mine) for c in j.cartes)
     assert any(isinstance(c, Champs_de_ble) for c in j1.cartes)
+
 
 if __name__ == "__main__":
     test_centre_d_affaires()
