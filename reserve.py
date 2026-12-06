@@ -56,3 +56,17 @@ class Reserve:
             if carte[0].couleur == "Rouge":
                 s += f"- [{carte[1]}] {rouge}{carte[0].nom}{reset} ({nums}) {carte[0].prix}$ : {carte[0].explication()}; \n"
         print(s)
+
+    def test_non_regression_reserve():
+        print("======================================== Test sur __init__ ========================================")
+        reserve=Reserve()
+
+        L=[]
+        for i in reserve.cartes:
+            L.append(i[1])
+        
+        assert len(reserve.cartes) == 15
+        assert L==[6,6,6,6,6,6,4,4,4,6,6,6,6,6,6]
+
+        print("======================================== Test sur etat ========================================")
+        print("Tous les tests Entite sont passés ✓")
