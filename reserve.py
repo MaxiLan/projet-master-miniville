@@ -57,37 +57,48 @@ class Reserve:
                 s += f"- [{carte[1]}] {rouge}{carte[0].nom}{reset} ({nums}) {carte[0].prix}$ : {carte[0].explication()}; \n"
         print(s)
 
+    @staticmethod
     def test_non_regression_reserve():
-        print("======================================== Test sur __init__ ========================================")
-        reserve=Reserve()
+        print(
+            "======================================== Test sur __init__ ========================================"
+        )
+        reserve = Reserve()
 
-        L=[]
+        L = []
         for i in reserve.cartes:
             L.append(i[1])
-        
-        assert len(reserve.cartes) == 15 
-        assert L==[6,6,6,6,6,6,4,4,4,6,6,6,6,6,6]
 
-        print("======================================== Test sur etat ========================================")
-        #Scénario : on enlève un exemplaire de la carte Ferme()
-        #A vérifier dans le terminal
-        reserve=Reserve()
+        assert len(reserve.cartes) == 15
+        assert L == [6, 6, 6, 6, 6, 6, 4, 4, 4, 6, 6, 6, 6, 6, 6]
+
+        print(
+            "======================================== Test sur etat ========================================"
+        )
+        # Scénario : on enlève un exemplaire de la carte Ferme()
+        # A vérifier dans le terminal
+        reserve = Reserve()
 
         reserve.etat()
 
-        ferme=Ferme()
-        nom=ferme.nom
+        ferme = Ferme()
+        nom = ferme.nom
 
-        y=None
-        z=None
+        y = None
+        z = None
         for carte in reserve.cartes:
             if nom == carte[0].nom:
-                y=carte[1]
+                y = carte[1]
                 carte[1] -= 1
-                z=carte[1]
+                z = carte[1]
 
         reserve.etat()
-        
-        print(f'Avant achat, il y avait {y} exemplaires de Ferme, et après achat : {z}.') 
+
+        print(
+            f"Avant achat, il y avait {y} exemplaires de Ferme, et après achat : {z}."
+        )
 
         print("Tous les tests Entite sont passés ✓")
+
+
+if __name__ == "__main__":
+    Reserve.test_non_regression_reserve()

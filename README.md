@@ -10,10 +10,11 @@ Voici la procédure pour lancer le jeu :
    d'archive). On pourra, par exemple, utiliser la commande
    `git clone https://github.com/MaxiLan/projet-master-miniville.git`
 2. Télécharger la dernière version de Python (au moins la version 3)
-3. Se déplacer dans le dossier téléchargé/extrait
-4. Exécuter le fichier *main.py* avec la commande `python3 main.py`
-5. Jouer !
-6. Le programme s'arrête automatiquement lorsque la partie est finie, mais si vous souhaitez vous arrêter avant, vous
+3. Lancer un terminal/console
+4. Se déplacer dans le dossier téléchargé/extrait
+5. Exécuter le fichier *main.py* avec la commande `python3 main.py`
+6. Jouer !
+7. Le programme s'arrête automatiquement lorsque la partie est finie, mais si vous souhaitez vous arrêter avant, vous
    pouvez faire `CTRL-C` pour stopper l'exécution
 
 Si vous souhaitez plus d'informations concernant les règles, le fichier *regles.pdf* est à votre disposition.
