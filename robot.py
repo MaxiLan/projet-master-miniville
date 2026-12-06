@@ -2,6 +2,7 @@ import copy
 import random
 import time
 
+from cartes.sous_types.gare import Gare
 from entite import Entite
 
 
@@ -108,3 +109,32 @@ class RobotRandom(Entite):
 
     def type(self) -> str:
         return "RobotRandom"
+
+    @staticmethod
+    def test_non_regression_robot():
+        print(
+            "======================================== Test sur lancer ========================================"
+        )
+        random.seed(9)
+        joueur = RobotRandom(0)
+
+        # Scénario 1 : lancer 1 dé (sans Gare)
+        de, double = joueur.lancer()
+
+        assert 0 < de < 7
+        assert double is False
+
+        # Scénario 2 : lancer 2 dés (avec Gare)
+        joueur.monuments = [Gare()]
+        joueur.monuments[0].est_construit = True
+
+        de, double = joueur.lancer()
+
+        assert 1 < de < 13
+        assert isinstance(double, bool)  # pas forcément un double, dépend de la seed
+
+        print("Tous les tests sont passés ✓")
+
+
+if __name__ == "__main__":
+    RobotRandom.test_non_regression_robot()

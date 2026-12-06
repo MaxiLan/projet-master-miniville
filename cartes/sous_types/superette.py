@@ -14,12 +14,11 @@ class Superette(Brioche):
                 print(
                     f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {res}$"
                 )
-            else:
-                res = banque.payer(joueur_p, 3)
-                print(
-                    f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {res}$"
-                )
-            break
+                return
+        res = banque.payer(joueur_p, 3)
+        print(
+            f"[Joueur {joueur_p.id+1}] {vert}({self.nom}){reset} La banque vous donne {res}$"
+        )
 
     def explication(self) -> str:
         return "Recevez 3 pièces de la banque"

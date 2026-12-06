@@ -115,37 +115,39 @@ class Joueur(Entite):
         print(f"\nVous avez maintenant {self.argent}$ \n")
 
         # choix des monuments/cartes
-        while True:
-            choix_monument = input(
-                "Voulez-vous construire un de vos monuments ? [y/n] "
-            )
-            if choix_monument == "y" or choix_monument == "n":
-                break
-            print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
-
         continuer = True
-        while continuer and choix_monument == "y":
-            choix3 = input("Entrez le choix du monument (nom du monument) : ")
-            cpt = 0
-            for monument in self.monuments:
-                if choix3 == monument.nom:
-                    if self.argent >= monument.prix and not monument.est_construit:
-                        monument.est_construit = True
-                        self.payer(banque, monument.prix)
-                        print(f"Vous avez construit le monument : {monument.nom}")
-                        print(f"\nVous avez maintenant {self.argent}$ \n")
-                        continuer = False
-                        break
-                    elif monument.est_construit:
-                        print("Le monument est déjà construit")
-                        break
-                    else:
-                        print("Vous n'avez pas assez d'argent")
-                        break
-                cpt += 1
-            # on a regardé tous les monuments sans trouver
-            if cpt == len(self.monuments):
-                print(f"Veuillez choisir un monument existant.")
+        while continuer:
+            while True:
+                choix_monument = input(
+                    "Voulez-vous construire un de vos monuments ? [y/n] "
+                )
+                if choix_monument == "y" or choix_monument == "n":
+                    break
+                print(f"Veuillez répondre 'y' pour oui ou 'n' pour non.")
+            if choix_monument == "y":
+                choix3 = input("Entrez le choix du monument (nom du monument) : ")
+                cpt = 0
+                for monument in self.monuments:
+                    if choix3 == monument.nom:
+                        if self.argent >= monument.prix and not monument.est_construit:
+                            monument.est_construit = True
+                            self.payer(banque, monument.prix)
+                            print(f"Vous avez construit le monument : {monument.nom}")
+                            print(f"\nVous avez maintenant {self.argent}$ \n")
+                            continuer = False
+                            break
+                        elif monument.est_construit:
+                            print("Le monument est déjà construit")
+                            break
+                        else:
+                            print("Vous n'avez pas assez d'argent")
+                            break
+                    cpt += 1
+                # on a regardé tous les monuments sans trouver
+                if cpt == len(self.monuments):
+                    print(f"Veuillez choisir un monument existant.")
+            else:
+                break
 
         # si le joueur vient de gagner, on arrête
         if all([monument.est_construit for monument in self.monuments]):
@@ -195,21 +197,22 @@ class Joueur(Entite):
 
         return double  # renvoie un booléen pour savoir si le joueur rejoue
 
-
     @staticmethod
-    def test_non_regression_joueur() :
-        print("======================================== Test sur lancer ========================================")
+    def test_non_regression_joueur():
+        print(
+            "======================================== Test sur lancer ========================================"
+        )
         random.seed(9)
         joueur = Joueur(0)
 
-        #Scénario 1 : lancer 1 dé (sans Gare)
+        # Scénario 1 : lancer 1 dé (sans Gare)
         with patch("builtins.input", return_value="y"):
             de, double = joueur.lancer()
 
         assert 0 < de < 7
         assert double is False
 
-        #Scénario 2 : lancer 2 dés (avec Gare)
+        # Scénario 2 : lancer 2 dés (avec Gare)
         joueur.monuments = [Gare()]
         joueur.monuments[0].est_construit = True
 
@@ -220,7 +223,7 @@ class Joueur(Entite):
         assert 1 < de < 13
         assert isinstance(double, bool)  # pas forcément un double, dépend de la seed
 
-        #Scénario 3 : lancer 1 dé (avec Gare)
+        # Scénario 3 : lancer 1 dé (avec Gare)
         # contourner utilisation de input
         with patch("builtins.input", return_value="n"):
             de, double = joueur.lancer()
@@ -228,13 +231,15 @@ class Joueur(Entite):
         assert 0 < de < 7
         assert double is False
 
-        print("======================================== Test sur tour ========================================")
+        print(
+            "======================================== Test sur tour ========================================"
+        )
 
-        #Scénario 1 : relance de dés (Tour Radio) (à observer dans le terminal) / achat du monument Parc d'attractions
-        random.seed(9) 
-        banque=Banque()
-        reserve=Reserve()
-        adversaire=Joueur(1)
+        # Scénario 1 : relance de dés (Tour Radio) (à observer dans le terminal) / achat du monument Parc d'attractions
+        random.seed(9)
+        banque = Banque()
+        reserve = Reserve()
+        adversaire = Joueur(1)
 
         joueur.monuments = [Tour_radio(), Parc_d_attractions()]
         joueur.monuments[0].est_construit = True
@@ -244,16 +249,18 @@ class Joueur(Entite):
         a = joueur._argent
         b = banque.argent
 
-        with patch("builtins.input", side_effect=["y", "y", "Parc d'attractions"]):
+        with patch(
+            "builtins.input",
+            side_effect=["[Entrée]", "y", "[Entrée]", "y", "Parc d'attractions"],
+        ):
             double = joueur.tour(banque, reserve, [adversaire])
 
         assert joueur._argent == a - 16
         assert banque.argent == b + 16
         assert joueur.monuments[1].est_construit is True
 
-
-        #Scénario 2 : non relance de dés (Tour Radio) (à observer dans le terminal) / achat du batiment Ferme
-        joueur.monuments=[Tour_radio()]
+        # Scénario 2 : non relance de dés (Tour Radio) (à observer dans le terminal) / achat du batiment Ferme
+        joueur.monuments = [Tour_radio(), Gare()]
         joueur.monuments[0].est_construit = True
         joueur.cartes = []
 
@@ -266,7 +273,7 @@ class Joueur(Entite):
                 z = i
         qte_avant_tour = z[1]
 
-        with patch("builtins.input", side_effect=["n", "n", "y", "Ferme"]):
+        with patch("builtins.input", side_effect=["[Entrée]", "n", "n", "y", "Ferme"]):
             double = joueur.tour(banque, reserve, [adversaire])
 
         for i in reserve.cartes:
@@ -282,22 +289,22 @@ class Joueur(Entite):
             qte_avant_tour - 1 == y[1]
         )  # Savoir si qte de cartes ferme est réduite dans réserve après achat
 
-        #Scénario 3 : non relance de dés (pas Tour Radio) / activation des cartes du joueur courant et du joueur restant / aucun achat
-        random.seed(9) 
-        banque=Banque()
-        reserve=Reserve()
-        adversaire=Joueur(1)
-        
-        joueur.monuments=[Gare()]
-        joueur.cartes=[Boulangerie()]
-        adversaire.cartes=[Ferme()]
+        # Scénario 3 : non relance de dés (pas Tour Radio) / activation des cartes du joueur courant et du joueur restant / aucun achat
+        random.seed(9)
+        banque = Banque()
+        reserve = Reserve()
+        adversaire = Joueur(1)
+
+        joueur.monuments = [Gare()]
+        joueur.cartes = [Boulangerie()]
+        adversaire.cartes = [Ferme()]
 
         a = joueur.argent
         b = adversaire.argent
 
         with (
             patch("random.randint", side_effect=[2]),
-            patch("builtins.input", side_effect=["n", "n"]),
+            patch("builtins.input", side_effect=["[Entrée]", "n", "n"]),
         ):
             double = joueur.tour(banque, reserve, [adversaire])
 
@@ -337,3 +344,7 @@ class Joueur(Entite):
 
         pygame.display.flip()
         """
+
+
+if __name__ == "__main__":
+    Joueur.test_non_regression_joueur()
