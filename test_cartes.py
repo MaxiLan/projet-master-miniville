@@ -1,6 +1,7 @@
 from banque import Banque
 from joueur import Joueur
 from reserve import Reserve
+from unittest.mock import patch
 from cartes.sous_types.champs_de_ble import Champs_de_ble
 from cartes.sous_types.ferme import Ferme
 from cartes.sous_types.foret import Foret
@@ -149,12 +150,153 @@ def test_fabrique_de_meuble():
     carte1=Foret()
     a=j.argent
     c=b.argent
-    d1=j1.argent
+    d=j1.argent
     j1.ajouter_carte(carte)
     j1.ajouter_carte(carte1)
     j1.ajouter_carte(carte1)
     carte.effet(j1,j1,[],b,r)
     assert j.argent==a
-    assert j1.argent==d1+6
+    assert j1.argent==d+6
     assert b.argent==c-6
 
+def test_boulangerie():
+    b=Banque()
+    r=Reserve()
+    j=Joueur(0)
+    j1=Joueur(1)
+    j1.monuments=[Centre_commercial()]
+    carte=Boulangerie()
+    a=j.argent
+    c=b.argent
+    d=j1.argent
+    j1.ajouter_carte(carte)
+    carte.effet(j1,j1,[],b,r)
+    assert j.argent==a
+    assert j1.argent==d+1
+    assert b.argent==c-1
+
+def test_superette():
+    b=Banque()
+    r=Reserve()
+    j=Joueur(0)
+    j1=Joueur(1)
+    j1.monuments=[Centre_commercial()]
+    carte=Superette()
+    a=j.argent
+    c=b.argent
+    d=j1.argent
+    j1.ajouter_carte(carte)
+    carte.effet(j1,j1,[],b,r)
+    assert j.argent==a
+    assert j1.argent==d+3
+    assert b.argent==c-3
+
+def test_fromagerie():
+    b=Banque()
+    r=Reserve()
+    j=Joueur(0)
+    j1=Joueur(1)
+    carte=Fromagerie()
+    carte1=Ferme()
+    a=j.argent
+    c=b.argent
+    d=j1.argent
+    j1.ajouter_carte(carte)
+    j1.ajouter_carte(carte1)
+    j1.ajouter_carte(carte1)
+    carte.effet(j1,j1,[],b,r)
+    assert j.argent==a
+    assert j1.argent==d+6
+    assert b.argent==c-6
+
+def test_marche_de_legumes():
+    b=Banque()
+    r=Reserve()
+    j=Joueur(0)
+    j1=Joueur(1)
+    carte=Marche_de_fruits_et_legumes()
+    carte1=Champs_de_ble()
+    a=j.argent
+    c=b.argent
+    d=j1.argent
+    j1.ajouter_carte(carte)
+    j1.ajouter_carte(carte1)
+    j1.ajouter_carte(carte1)
+    carte.effet(j1,j1,[],b,r)
+    assert j.argent==a
+    assert j1.argent==d+4
+    assert b.argent==c-4
+
+if __name__ == "__main__":
+    test_fabrique_de_meuble()
+    test_boulangerie()
+    test_superette()
+    test_fromagerie()
+    test_marche_de_legumes()
+    print("Tous les tests des cartes vertes sont passés ✓")
+
+def test_stade():
+    b=Banque()
+    r=Reserve()
+    j=Joueur(0)
+    j1=Joueur(1)
+    j2=Joueur(2)
+    j.recevoir(5)
+    j2.recevoir(5)
+    carte=Stade()
+    a=j.argent
+    c=b.argent
+    d=j1.argent
+    e=j2.argent
+    j1.ajouter_carte(carte)
+    carte.effet(j1,j1,[j,j2],b,r)
+    assert j.argent==a-2
+    assert j1.argent==d+4
+    assert j2.argent==e-2
+    assert b.argent==c
+
+def test_chaine_de_television():
+    b = Banque()
+    r = Reserve()
+    j = Joueur(0)
+    j1 = Joueur(1)
+
+    j1.recevoir(10)
+    carte = Chaine_de_television()
+    j.ajouter_carte(carte)
+
+    a = j.argent
+    d = j1.argent
+
+    with patch("builtins.input", side_effect=["2"]):
+        carte.effet(j, j, [j1], b, r)
+
+    assert j.argent == a + 5
+    assert j1.argent == d - 5
+
+
+def test_centre_d_affaires():
+    b = Banque()
+    r = Reserve()
+    j = Joueur(0)
+    j1 = Joueur(1)
+
+    ca = Centre_d_affaires()
+    ble = Champs_de_ble()
+    mine = Mine()
+
+    j.ajouter_carte(ca)
+    j.ajouter_carte(ble)
+    j1.ajouter_carte(mine)
+
+    with patch("builtins.input", side_effect=["y", "2", "y", "Mine", "Champs de blé"]):
+        ca.effet(j, j, [j1], b, r)
+
+    assert any(isinstance(c, Mine) for c in j.cartes)
+    assert any(isinstance(c, Champs_de_ble) for c in j1.cartes)
+
+if __name__ == "__main__":
+    test_centre_d_affaires()
+    test_stade()
+    test_chaine_de_television()
+    print("Tous les tests des cartes violettes sont passés ✓")
