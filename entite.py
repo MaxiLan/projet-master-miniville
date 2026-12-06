@@ -118,3 +118,124 @@ class Entite(ABC):
     def type(self) -> str:
         """Renvoie la classe de l'objet sous forme de str"""
         pass
+
+    @classmethod #methode de test pour une classe abstraite
+    def test_non_regression_entite(cls):
+        from banque import Banque
+        print(
+                "======================================== Test sur __init__ ========================================"
+            )
+        entite1=cls(1)
+
+        assert entite1.argent==0
+        assert entite1.id == 1
+        assert entite1.cartes == []
+        assert entite1.monuments == []
+
+        print (
+                "======================================== Test sur recevoir ========================================"
+            )
+        #Scénario 1 : L'entité 1 reçoit 5€
+        entite1=cls(1)
+        a=entite1.argent
+
+        entite1.recevoir(5)
+        assert entite1.argent == a+5
+        
+        #Scénario 2 : L'entité 1 reçoit -5€ : erreur
+        entite1=cls(1)
+        erreur=False
+        try :
+            entite1.recevoir(-5) 
+        except ValueError:
+            erreur = True
+        
+        assert erreur == True
+
+        print("======================================== Test sur payer ========================================")
+        #Scénario 1 : L'entité 1 paye la banque : 5€
+        banque=Banque()
+        entite1=cls(1)
+        
+        entite1.recevoir(5)
+
+        a=entite1.argent
+        b=banque.argent
+        
+        q=entite1.payer(banque,5)
+        
+        assert banque.argent==b+5
+        assert entite1.argent==a-5
+        assert q==5 #q est bien l'argent payé
+        
+        #Scénario 2 : L'entité 1 paye la banque : 5€ (pas assez de sous)
+        banque=Banque()
+        entite1=cls(1)
+
+        entite1.recevoir(4)
+        
+        a=entite1.argent
+        b=banque.argent
+                
+        q=entite1.payer(banque,5)
+                
+        assert banque.argent==b+q
+        assert entite1.argent==0
+        assert q==4 #q est bien l'argent payé
+
+        #Scénario 3 : L'entité 1 paye l'entité 2 : 5€
+        entite1=cls(1)
+        entite2=cls(2)
+
+        entite1.recevoir(5)
+        
+        a=entite1.argent
+        b=entite2.argent
+                
+        q=entite1.payer(entite2,5)
+                
+        assert entite2.argent==b+5
+        assert entite1.argent==a-5
+        assert q==5 #q est bien l'argent payé
+                
+        #Scénario 4 : L'entité 1 paye l'entité 2 : 5€ (pas assez de sous)
+        entite1=cls(1)
+        entite2=cls(2)
+        
+        entite1.recevoir(4)
+                
+        a=entite1.argent
+        b=entite2.argent
+                        
+        q=entite1.payer(entite2,5)
+                        
+        assert entite2.argent==b+q
+        assert entite1.argent==0
+        assert q==4 #q est bien l'argent payé
+                
+        
+        #Scénario 5 : L'entité 1 paye la banque : -5€
+        banque=Banque()
+        entite1=cls(1)
+        erreur=False
+        try :
+            q=entite1.payer(banque,-5) 
+        except ValueError:
+            erreur = True
+                
+        assert erreur == True
+
+        #Scénario 6 : L'entité 1 paye l'entité 2, mais n'a pas de sous
+        entite1=cls(1)
+        entite2=cls(2)
+                
+        a=entite1.argent
+        b=entite2.argent
+        
+        q=entite1.payer(entite2,5)
+        
+        assert entite1.argent==a
+        assert entite2.argent==b
+        assert q==0 #q est bien l'argent payé
+
+        print("Tous les tests Entite sont passés ✓")

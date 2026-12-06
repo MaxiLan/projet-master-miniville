@@ -83,7 +83,7 @@ class Banque:
         assert banque.argent==b-5
         assert q==5 #q est bien l'argent payé
 
-        #Scénario 2 : La banque paye le joueur 1 : 5€
+        #Scénario 2 : La banque paye le joueur 1 : 5€ (pas assez de sous)
         banque.argent=4
 
         a=joueur.argent
@@ -117,5 +117,5 @@ class Banque:
         assert joueur.argent==a
         assert banque.argent==b
         assert q==0 #q est bien l'argent payé
-        
+
         print("Tous les tests sont passés ✓")
