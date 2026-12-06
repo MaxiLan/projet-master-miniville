@@ -242,3 +242,69 @@ if __name__ == "__main__":
     test_fromagerie()
     test_marche_fruits_et_legumes()
     print("Tous les tests des cartes vertes sont passés ✓")
+
+def test_stade():
+    b=Banque()
+    r=Reserve()
+    j=Joueur(0)
+    j1=Joueur(1)
+    j2=Joueur(2)
+    j.recevoir(5)
+    j2.recevoir(5)
+    carte=Stade()
+    a=j.argent
+    c=b.argent
+    d=j1.argent
+    e=j2.argent
+    j1.ajouter_carte(carte)
+    carte.effet(j1,j1,[j,j2],b,r)
+    assert j.argent==a-2
+    assert j1.argent==d+4
+    assert j2.argent==e-2
+    assert b.argent==c
+
+def test_chaine_de_television():
+    b = Banque()
+    r = Reserve()
+    j = Joueur(0)
+    j1 = Joueur(1)
+
+    j1.recevoir(10)
+    carte = Chaine_de_television()
+    j.ajouter_carte(carte)
+
+    a = j.argent
+    d = j1.argent
+
+    with patch("builtins.input", side_effect=["2"]):
+        carte.effet(j, j, [j1], b, r)
+
+    assert j.argent == a + 5
+    assert j1.argent == d - 5
+
+
+def test_centre_d_affaires():
+    b = Banque()
+    r = Reserve()
+    j = Joueur(0)
+    j1 = Joueur(1)
+
+    ca = Centre_d_affaires()
+    ble = Champs_de_ble()
+    mine = Mine()
+
+    j.ajouter_carte(ca)
+    j.ajouter_carte(ble)
+    j1.ajouter_carte(mine)
+
+    with patch("builtins.input", side_effect=["y", "2", "y", "Mine", "Champs de blé"]):
+        ca.effet(j, j, [j1], b, r)
+
+    assert any(isinstance(c, Mine) for c in j.cartes)
+    assert any(isinstance(c, Champs_de_ble) for c in j1.cartes)
+
+if __name__ == "__main__":
+    test_centre_d_affaires()
+    test_stade()
+    test_chaine_de_television()
+    print("Tous les tests des cartes violettes sont passés ✓")
